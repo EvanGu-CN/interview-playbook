@@ -1,0 +1,3 @@
+[submodule "upstream/mianstack"]
+	path = upstream/mianstack
+	url = https://github.com/didilili/mianstack.git

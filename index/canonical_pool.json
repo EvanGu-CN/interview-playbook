@@ -1,0 +1,2881 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T15:50:25.827810+00:00",
+    "classifier_mode": "rule_fallback",
+    "fallback_reason": "LLM_API_KEY 未配置或处于 dry-run 模式，已启用基于 profile.yaml 的本地确定性规则打标（未写入 LLM 缓存）",
+    "input_count": 73,
+    "kept_count": 62,
+    "skipped_count": 11,
+    "priority_counts": {
+      "SKIP": 11,
+      "P0": 43,
+      "P1": 15,
+      "P2": 4
+    },
+    "track_counts": {
+      "skip": 11,
+      "03-ai-gateway-governance": 13,
+      "02-distributed-middleware": 11,
+      "04-agent-rag-architecture": 20,
+      "05-coding-system-design": 9,
+      "01-java-jvm-concurrency": 9
+    },
+    "skipped_samples": [
+      {
+        "id": "COL-AGENTGUIDE-EXT-COMPANY-CASES-102",
+        "canonical_question": "自我介绍",
+        "keep_reason": "命中剔除关键词「自我介绍」（模型训练/对齐/前端/非目标八股）。"
+      },
+      {
+        "id": "COL-AIGC-COMPANY-ANT-001",
+        "canonical_question": "实习拷打",
+        "keep_reason": "命中剔除关键词「实习拷打」（模型训练/对齐/前端/非目标八股）。"
+      },
+      {
+        "id": "Q-0692",
+        "canonical_question": "是否独立做过模型训练或微调?",
+        "keep_reason": "上游分类 ['training'] 属于非目标赛道（训练/硬件）。"
+      },
+      {
+        "id": "Q-2126",
+        "canonical_question": "是否熟悉 Python?请用项目或具体知识点说明。",
+        "keep_reason": "题型为「经历介绍」，属于通用行为/自我介绍/反问话术，直接剔除。"
+      },
+      {
+        "id": "COL-AIGC-COMPANY-BYTEDANCE-033",
+        "canonical_question": "项目拷打",
+        "keep_reason": "命中剔除关键词「项目拷打」（模型训练/对齐/前端/非目标八股）。"
+      },
+      {
+        "id": "Q-0524",
+        "canonical_question": "GRPO 如何实现,奖励函数尤其长轨迹奖励如何设计?",
+        "keep_reason": "上游分类 ['training'] 属于非目标赛道（训练/硬件）。"
+      },
+      {
+        "id": "Q-0736",
+        "canonical_question": "什么是 Reward Hacking,如何识别、定位并治理?",
+        "keep_reason": "上游分类 ['training'] 属于非目标赛道（训练/硬件）。"
+      },
+      {
+        "id": "Q-0991",
+        "canonical_question": "请介绍主动学习 AI 工具或大模型并落地开发的真实经历与效果。",
+        "keep_reason": "题型为「经历介绍」，属于通用行为/自我介绍/反问话术，直接剔除。"
+      },
+      {
+        "id": "Q-1770",
+        "canonical_question": "Go Context 有什么作用,如何实现多级传递?",
+        "keep_reason": "所属专题 ['C/C++、Go 与编译'] 属于非目标技术栈或通用话术。"
+      },
+      {
+        "id": "Q-2088",
+        "canonical_question": "学习排名和奖学金情况如何?",
+        "keep_reason": "题型为「经历介绍」，属于通用行为/自我介绍/反问话术，直接剔除。"
+      },
+      {
+        "id": "Q-2373",
+        "canonical_question": "是否熟悉 React?请说明对其核心机制的理解。",
+        "keep_reason": "题型为「经历介绍」，属于通用行为/自我介绍/反问话术，直接剔除。"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "Q-3759",
+      "canonical_question": "Agent 的训练数据如何构建?",
+      "variants": [
+        "如何实现 Agent 的异常重试机制?",
+        "如何实现 Agent 的状态持久化?",
+        "如何实现 Agent 的并发控制?"
+      ],
+      "frequency": 5,
+      "cluster_size": 4,
+      "source_ids": [
+        "Q-3759",
+        "COL-MYL-AGENT-LINKS-106",
+        "COL-AGENTGUIDE-DEVELOPMENT-021",
+        "COL-AGENTGUIDE-DEVELOPMENT-026",
+        "COL-AGENTGUIDE-DEVELOPMENT-023"
+      ],
+      "source_type": "question",
+      "category": "training",
+      "category_title": "模型训练与对齐",
+      "categories": [
+        "training",
+        "llm",
+        "rag",
+        "agent",
+        "ai_engineering",
+        "software"
+      ],
+      "topic": "训练数据构建与治理",
+      "topics": [
+        "训练数据构建与治理",
+        "Agent开发面试题",
+        "AgentGuide · 开发岗专项面试题"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "目标、动作、观察与结果轨迹。示范包含目标、状态、动作、工具观察和结果，失败轨迹经纠正再用；按任务覆盖去重、去敏并留独立环境评测，防只学成功格式。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        },
+        {
+          "id": "COL-AGENTGUIDE-DEVELOPMENT",
+          "title": "AgentGuide · 开发岗专项面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3759",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/48b822fd53f6ba6a8df2e6786ea7bda8",
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/06-development-specialized.md#L292",
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/06-development-specialized.md#L352",
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/06-development-specialized.md#L316"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Eval评测",
+        "Agent"
+      ],
+      "keep_reason": "属于 AI 应用工程与治理范畴，匹配核心增量方向。"
+    },
+    {
+      "id": "COL-JAVABETTER-MCP-TOOLS-005",
+      "canonical_question": "MCP 和 Function Calling 有什么区别?",
+      "variants": [
+        "Function Calling 和 MCP 有什么区别",
+        "Function Calling 和 MCP 有什么区别?"
+      ],
+      "frequency": 4,
+      "cluster_size": 2,
+      "source_ids": [
+        "COL-JAVABETTER-MCP-TOOLS-005",
+        "COL-JAVAGUIDE-AGENT-028",
+        "COL-JAVAGUIDE-AI-ARTICLE-QA-026",
+        "COL-JAVAGUIDE-LLM-021"
+      ],
+      "source_type": "collection_item",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent",
+        "ai_engineering",
+        "rag",
+        "software",
+        "llm"
+      ],
+      "topic": "王二讲 Agent · MCP 与工具调用",
+      "topics": [
+        "王二讲 Agent · MCP 与工具调用",
+        "JavaGuide · Agent 面试题",
+        "JavaGuide · AI 机制与工程问答",
+        "JavaGuide · 大模型基础面试题"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-JAVABETTER-MCP-TOOLS",
+          "title": "王二讲 Agent · MCP 与工具调用"
+        },
+        {
+          "id": "COL-JAVAGUIDE-AGENT",
+          "title": "JavaGuide · Agent 面试题"
+        },
+        {
+          "id": "COL-JAVAGUIDE-AI-ARTICLE-QA",
+          "title": "JavaGuide · AI 机制与工程问答"
+        },
+        {
+          "id": "COL-JAVAGUIDE-LLM",
+          "title": "JavaGuide · 大模型基础面试题"
+        }
+      ],
+      "source_refs": [
+        "https://javabetter.cn/ai/video/#_275-mcp-%E5%92%8C-function-calling-%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/interview-questions/agent-interview-questions.md#L91",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/llm-basis/structured-output-function-calling.md#L1029",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/interview-questions/llm-interview-questions.md#L67"
+      ],
+      "updated_at": "2026-10-22",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Agent",
+        "Function Calling",
+        "MCP"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent, function calling, mcp。"
+    },
+    {
+      "id": "Q-0855",
+      "canonical_question": "SSE、WebSocket、普通 HTTP 与长短轮询有什么区别?",
+      "variants": [],
+      "frequency": 4,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0855",
+        "Q-1676",
+        "Q-3524",
+        "Q-8908"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "消息队列与实时通信",
+      "topics": [
+        "消息队列与实时通信"
+      ],
+      "question_type": "比较选型",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "通信方向、连接与恢复语义。普通响应一次，轮询重复等更新，SSE 单向流，WebSocket 双向，按控制恢复需求选。",
+      "keywords": [
+        "Q-1676",
+        "Q-3524",
+        "Q-8908"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0855"
+      ],
+      "updated_at": "2026-11-03",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "消息队列"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：消息队列。"
+    },
+    {
+      "id": "Q-12127",
+      "canonical_question": "什么是 Prompt Engineering?",
+      "variants": [
+        "什么是Prompt Engineering?",
+        "什么是 Harness Engineering?它和 Prompt Engineering、Context Engineering 的区别是什么?"
+      ],
+      "frequency": 4,
+      "cluster_size": 2,
+      "source_ids": [
+        "Q-12127",
+        "COL-JAVAGUIDE-AI-BODY-AGENT-007",
+        "COL-WB-HIGH-FREQ-026",
+        "COL-AGENTGUIDE-EXT-PLAYBOOK-AGENT-HARNESS-PLAYBOOK-001"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering",
+        "llm",
+        "rag",
+        "agent",
+        "software",
+        "career",
+        "training"
+      ],
+      "topic": "Prompt 与结构化输出",
+      "topics": [
+        "Prompt 与结构化输出",
+        "JavaGuide · Agent 机制与项目追问",
+        "八股集锦（高频问题）",
+        "AgentGuide · Agent Harness专题问答"
+      ],
+      "question_type": "概念解释",
+      "level": "基础",
+      "upstream_priority": "按岗位选读",
+      "focus": "任务表达与可验证输出。通过指令、上下文、示例和格式约定组织模型输入，用任务样本检查效果并迭代，区分提示设计与参数训练。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-JAVAGUIDE-AI-BODY-AGENT",
+          "title": "JavaGuide · Agent 机制与项目追问"
+        },
+        {
+          "id": "COL-WB-HIGH-FREQ",
+          "title": "八股集锦（高频问题）"
+        },
+        {
+          "id": "COL-AGENTGUIDE-EXT-PLAYBOOK-AGENT-HARNESS-PLAYBOOK",
+          "title": "AgentGuide · Agent Harness专题问答"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-12127",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/agent/agent-basis.md#L219",
+        "https://dcnz7910hv4k.feishu.cn/wiki/IEt9wPo70ipfxBkBTNzcWPW5nLg#TyJkdRATOo7U5FxDkQBcBr3tnQ6",
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/18-agent-interview-playbooks/agent-harness-playbook.md#L269"
+      ],
+      "updated_at": "2026-11-12",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Prompt工程",
+        "结构化输出"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：prompt, 结构化输出。"
+    },
+    {
+      "id": "COL-AIGC-COMPANY-KUAISHOU-017",
+      "canonical_question": "平时vibe coding吗?做过什么项目?",
+      "variants": [],
+      "frequency": 3,
+      "cluster_size": 1,
+      "source_ids": [
+        "COL-AIGC-COMPANY-KUAISHOU-017",
+        "COL-AIGC-COMPANY-KUAISHOU-024",
+        "COL-AIGC-COMPANY-KUAISHOU-029"
+      ],
+      "source_type": "collection_item",
+      "category": "llm",
+      "category_title": "模型基础与推理",
+      "categories": [
+        "llm",
+        "rag",
+        "agent",
+        "ai_engineering",
+        "training",
+        "coding",
+        "career"
+      ],
+      "topic": "AIGC 面试宝典 · 快手高频面试题",
+      "topics": [
+        "AIGC 面试宝典 · 快手高频面试题"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-AIGC-COMPANY-KUAISHOU",
+          "title": "AIGC 面试宝典 · 快手高频面试题"
+        }
+      ],
+      "source_refs": [
+        "https://github.com/WeThinkIn/AIGC-Interview-Book/blob/275fdf1eeb65e3b233081d3b8e74ff5d8eeb2e03/%E5%A4%A7%E5%8E%82%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98%EF%BC%88%E5%AE%9E%E6%97%B6%E6%9B%B4%E6%96%B0%EF%BC%89/%E5%BF%AB%E6%89%8B%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98.md#L163",
+        "https://github.com/WeThinkIn/AIGC-Interview-Book/blob/275fdf1eeb65e3b233081d3b8e74ff5d8eeb2e03/%E5%A4%A7%E5%8E%82%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98%EF%BC%88%E5%AE%9E%E6%97%B6%E6%9B%B4%E6%96%B0%EF%BC%89/%E5%BF%AB%E6%89%8B%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98.md#L205",
+        "https://github.com/WeThinkIn/AIGC-Interview-Book/blob/275fdf1eeb65e3b233081d3b8e74ff5d8eeb2e03/%E5%A4%A7%E5%8E%82%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98%EF%BC%88%E5%AE%9E%E6%97%B6%E6%9B%B4%E6%96%B0%EF%BC%89/%E5%BF%AB%E6%89%8B%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98.md#L252"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "AIGC 面试宝典 · 快手高频面试题"
+      ],
+      "keep_reason": "属于 AI 应用工程与治理范畴，匹配核心增量方向。"
+    },
+    {
+      "id": "COL-JAVAGUIDE-AGENT-041",
+      "canonical_question": "为什么 AI 系统需要工作流?",
+      "variants": [],
+      "frequency": 3,
+      "cluster_size": 1,
+      "source_ids": [
+        "COL-JAVAGUIDE-AGENT-041",
+        "COL-JAVAGUIDE-AI-ARTICLE-QA-031",
+        "COL-JAVAGUIDE-AI-BODY-AGENT-134"
+      ],
+      "source_type": "collection_item",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent",
+        "ai_engineering",
+        "rag",
+        "software",
+        "llm",
+        "career"
+      ],
+      "topic": "JavaGuide · Agent 面试题",
+      "topics": [
+        "JavaGuide · Agent 面试题",
+        "JavaGuide · AI 机制与工程问答",
+        "JavaGuide · Agent 机制与项目追问"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-JAVAGUIDE-AGENT",
+          "title": "JavaGuide · Agent 面试题"
+        },
+        {
+          "id": "COL-JAVAGUIDE-AI-ARTICLE-QA",
+          "title": "JavaGuide · AI 机制与工程问答"
+        },
+        {
+          "id": "COL-JAVAGUIDE-AI-BODY-AGENT",
+          "title": "JavaGuide · Agent 机制与项目追问"
+        }
+      ],
+      "source_refs": [
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/interview-questions/agent-interview-questions.md#L124",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/agent/workflow-graph-loop.md#L432",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/agent/workflow-graph-loop.md#L16"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Agent",
+        "工作流"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent, 工作流。"
+    },
+    {
+      "id": "COL-JAVAGUIDE-AI-ARTICLE-QA-007",
+      "canonical_question": "JSON Mode 和 Structured Outputs 有什么区别",
+      "variants": [
+        "JSON Mode 和 Structured Outputs 有什么区别?"
+      ],
+      "frequency": 3,
+      "cluster_size": 1,
+      "source_ids": [
+        "COL-JAVAGUIDE-AI-ARTICLE-QA-007",
+        "COL-JAVAGUIDE-AI-ARTICLE-QA-023",
+        "COL-JAVAGUIDE-LLM-018"
+      ],
+      "source_type": "collection_item",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "agent",
+        "ai_engineering",
+        "software",
+        "llm"
+      ],
+      "topic": "JavaGuide · AI 机制与工程问答",
+      "topics": [
+        "JavaGuide · AI 机制与工程问答",
+        "JavaGuide · 大模型基础面试题"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-JAVAGUIDE-AI-ARTICLE-QA",
+          "title": "JavaGuide · AI 机制与工程问答"
+        },
+        {
+          "id": "COL-JAVAGUIDE-LLM",
+          "title": "JavaGuide · 大模型基础面试题"
+        }
+      ],
+      "source_refs": [
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/llm-basis/llm-api-engineering.md#L829",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/llm-basis/structured-output-function-calling.md#L1017",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/interview-questions/llm-interview-questions.md#L64"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "JSON Mode"
+      ],
+      "keep_reason": "属于 AI 应用工程与治理范畴，匹配核心增量方向。"
+    },
+    {
+      "id": "Q-0901",
+      "canonical_question": "如何离线评测 Skill 的效果,并预估上线指标变化?",
+      "variants": [],
+      "frequency": 3,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0901",
+        "Q-2524",
+        "Q-2525"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "评测体系与实验设计",
+      "topics": [
+        "评测体系与实验设计"
+      ],
+      "question_type": "效果评估",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "选用准确率与执行增益。分别测选用正确和执行成功，对照新旧/无 Skill，离线增益需灰度验证。",
+      "keywords": [
+        "Q-2524",
+        "Q-2525"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0901"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Eval评测"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：评测。"
+    },
+    {
+      "id": "Q-0178",
+      "canonical_question": "多个 Agent 结论不一致或冲突时如何处理?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0178",
+        "Q-3238"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "多 Agent 编排与协作",
+      "topics": [
+        "多 Agent 编排与协作"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "证据冲突与结论仲裁。先统一时间、对象和口径，再核原始证据；按可验证规则或指定责任方仲裁，证据不足时保留分歧并补查。",
+      "keywords": [
+        "Q-3238"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0178"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Agent",
+        "多Agent"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent, 多 agent。"
+    },
+    {
+      "id": "Q-0250",
+      "canonical_question": "如何发现、定位并优化慢 SQL?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0250",
+        "Q-2729"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "数据库与 SQL",
+      "topics": [
+        "数据库与 SQL"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "慢查询分类与优化验证。从慢日志取 SQL 与参数，区分锁等待、扫描、回表和排序，再改索引或查询并比较实际耗时与扫描量。",
+      "keywords": [
+        "Q-2729"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0250"
+      ],
+      "updated_at": "2026-11-04",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "索引",
+        "慢 sql",
+        "慢查询",
+        "SQL调优"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：索引, 慢 sql, 慢查询。"
+    },
+    {
+      "id": "Q-0292",
+      "canonical_question": "进程、线程和协程有什么区别?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0292",
+        "Q-2475"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "并发与异步编程",
+      "topics": [
+        "并发与异步编程"
+      ],
+      "question_type": "比较选型",
+      "level": "基础",
+      "upstream_priority": "按岗位选读",
+      "focus": "资源隔离与执行调度。进程提供资源隔离，线程共享地址空间执行，协程由运行时挂起恢复；I/O 等待适合协程，CPU 并行仍需执行资源。",
+      "keywords": [
+        "Q-2475"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0292"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "并发与异步编程"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：并发与异步编程。"
+    },
+    {
+      "id": "Q-0313",
+      "canonical_question": "如何识别并治理大模型幻觉?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0313",
+        "Q-3434"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "生成质量与幻觉治理",
+      "topics": [
+        "生成质量与幻觉治理"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "事实依据与完成状态核验。把关键事实、数字和完成声明对照可信材料与真实状态；检索补证据、程序校验确定项，无依据时补查或保留缺口。",
+      "keywords": [
+        "Q-3434"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0313"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "幻觉治理"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：幻觉。"
+    },
+    {
+      "id": "Q-0342",
+      "canonical_question": "缓存穿透、击穿和雪崩分别是什么,如何治理?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0342",
+        "Q-2281"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Redis 与缓存",
+      "topics": [
+        "Redis 与缓存"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "缓存故障类型与回源保护。穿透查不存在数据，用校验/空值/布隆过滤；击穿是热点过期，用互斥回源；雪崩是大批失效，用错峰和限流。",
+      "keywords": [
+        "Q-2281"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0342"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Redis",
+        "缓存穿透",
+        "限流"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：redis, 缓存穿透, 限流。"
+    },
+    {
+      "id": "Q-0416",
+      "canonical_question": "MCP 的本质与作用是什么?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0416",
+        "Q-3359"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "MCP、A2A 与工具协议",
+      "topics": [
+        "MCP、A2A 与工具协议"
+      ],
+      "question_type": "原理机制",
+      "level": "基础",
+      "upstream_priority": "进阶补充",
+      "focus": "能力发现与标准化通信。MCP把工具、资源和提示的发现与调用标准化；Host协调Client连接Server，由Server接入实际工具或数据，再把结果交回应用和模型。",
+      "keywords": [
+        "Q-3359"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0416"
+      ],
+      "updated_at": "2026-11-04",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "MCP",
+        "A2A"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：mcp, a2a。"
+    },
+    {
+      "id": "Q-0545",
+      "canonical_question": "Function Calling、MCP 与 Tool Use 有什么关系和区别?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0545",
+        "Q-3467"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "MCP、A2A 与工具协议",
+      "topics": [
+        "MCP、A2A 与工具协议"
+      ],
+      "question_type": "比较选型",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "调用表达、连接协议与执行。Function Calling 表达工具名与参数，MCP 统一外部能力连接，Tool Use 泛指工具使用；真实执行仍由应用负责。",
+      "keywords": [
+        "Q-3467"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0545"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Function Calling",
+        "MCP",
+        "A2A"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：function calling, mcp, a2a。"
+    },
+    {
+      "id": "Q-0643",
+      "canonical_question": "MySQL 事务如何工作,ACID 特性如何保证?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0643",
+        "Q-1003"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "数据库与 SQL",
+      "topics": [
+        "数据库与 SQL"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "回滚、恢复与并发隔离。undo 支持回滚和版本，redo 支持持久恢复，锁与 MVCC 管并发，约束守业务合法性；保证还受日志配置影响。",
+      "keywords": [
+        "Q-1003"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0643"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "MySQL",
+        "MVCC",
+        "undo",
+        "redo",
+        "SQL调优"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：mysql, mvcc, undo。"
+    },
+    {
+      "id": "Q-0661",
+      "canonical_question": "消息中间件出现消息堆积时如何排查处理?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0661",
+        "Q-3431"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "消息队列与实时通信",
+      "topics": [
+        "消息队列与实时通信"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "生产、消费速率与积压来源。比较生产速率与成功消费速率，查热点分区、慢处理和下游；限流保护后修瓶颈，再扩消费者追积压并核幂等。",
+      "keywords": [
+        "Q-3431"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0661"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "消息队列",
+        "幂等性",
+        "限流"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：消息队列, 幂等, 限流。"
+    },
+    {
+      "id": "Q-0772",
+      "canonical_question": "如何防止 Agent 路径穿越或越权访问其他目录?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0772",
+        "Q-2322"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "安全、权限与人工介入",
+      "topics": [
+        "安全、权限与人工介入"
+      ],
+      "question_type": "方案设计",
+      "level": "深入",
+      "upstream_priority": "按岗位选读",
+      "focus": "路径解析与目录作用域。路径规范化并解析真实目标，限制在授权根内，防符号链接绕过；执行账号最小权限，读写时重新校验并审计。",
+      "keywords": [
+        "Q-2322"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0772"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "architect",
+      "tags": [
+        "越权",
+        "Agent"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：越权。"
+    },
+    {
+      "id": "Q-0801",
+      "canonical_question": "JDK 8 ConcurrentHashMap 如何保证线程安全?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0801",
+        "Q-1423"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "并发与异步编程",
+      "topics": [
+        "并发与异步编程"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "CAS、桶锁与协作扩容。JDK8 以可见性访问、CAS 与桶级 synchronized 管并发，扩容用转发节点和协作迁移；不是旧版分段锁。",
+      "keywords": [
+        "Q-1423"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0801"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "synchronized",
+        "CAS",
+        "ConcurrentHashMap"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：synchronized, cas, concurrenthashmap。"
+    },
+    {
+      "id": "Q-0854",
+      "canonical_question": "系统提示词与用户提示词如何分工、组织和拼接?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0854",
+        "Q-2063"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "Prompt 与结构化输出",
+      "topics": [
+        "Prompt 与结构化输出"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "稳定指令与本次任务数据。系统放稳定职责约束，用户放本次任务数据，按角色组织，外部文本不升权。",
+      "keywords": [
+        "Q-2063"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0854"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Prompt工程",
+        "结构化输出"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：prompt, 结构化输出。"
+    },
+    {
+      "id": "Q-1311",
+      "canonical_question": "ArrayList 的底层结构、初始化与扩容机制是什么?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-1311",
+        "Q-3243"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Java、Spring 与 JVM",
+      "topics": [
+        "Java、Spring 与 JVM"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "元素数量与容量搬迁。ArrayList 以数组存元素、按需分配，满时扩更大数组并复制；区分size与capacity，预估容量减少搬迁。",
+      "keywords": [
+        "Q-3243"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-1311"
+      ],
+      "updated_at": "2026-09-12",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "JVM",
+        "Spring"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：jvm, spring。"
+    },
+    {
+      "id": "Q-1319",
+      "canonical_question": "redo log、undo log 与 binlog 各有什么作用,如何协同完成事务?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-1319",
+        "Q-2280"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "数据库与 SQL",
+      "topics": [
+        "数据库与 SQL"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "日志职责与提交协调。undo 回滚/版本，redo 恢复，binlog 复制与逻辑恢复；两阶段提交协调 redo/binlog 的提交决定。",
+      "keywords": [
+        "Q-2280"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-1319"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "undo",
+        "redo",
+        "binlog",
+        "SQL调优"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：undo, redo, binlog。"
+    },
+    {
+      "id": "Q-1644",
+      "canonical_question": "如何在 Agent 系统中设计 Human-in-the-loop 人工介入能力?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-1644",
+        "Q-2561"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "安全、权限与人工介入",
+      "topics": [
+        "安全、权限与人工介入"
+      ],
+      "question_type": "系统设计",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "暂停状态与人工决策恢复。缺信息、重要冲突或高影响动作前暂停，持久化待确认状态，人核具体对象后回写决策并恢复，权限与审计独立。",
+      "keywords": [
+        "Q-2561"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-1644"
+      ],
+      "updated_at": "2026-11-04",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "architect",
+      "tags": [
+        "Agent"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：安全、权限与人工介入。"
+    },
+    {
+      "id": "Q-1977",
+      "canonical_question": "Agent 如何在大型代码库中定位业务、模块和相关代码?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-1977",
+        "Q-2129"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "Agent 应用架构与场景设计",
+      "topics": [
+        "Agent 应用架构与场景设计"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "业务入口与代码调用链。业务描述找入口/模块，再检索符号与调用链，配置和动态路径回查，用实际运行证据核定位。",
+      "keywords": [
+        "Q-2129"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-1977"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Agent"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent。"
+    },
+    {
+      "id": "Q-2102",
+      "canonical_question": "为什么采用多 Agent,而不用单 Agent 或纯脚本?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-2102",
+        "Q-2247"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "多 Agent 编排与协作",
+      "topics": [
+        "多 Agent 编排与协作"
+      ],
+      "question_type": "比较选型",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "固定步骤与多角色独立收益。固定步骤脚本、开放工具决策单Agent，独立上下文/并行职责收益明确才多Agent，用同任务成本验证。",
+      "keywords": [
+        "Q-2247"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-2102"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Agent",
+        "多Agent"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent, 多 agent。"
+    },
+    {
+      "id": "Q-2268",
+      "canonical_question": "什么是上下文工程,主要解决哪些问题?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-2268",
+        "Q-3652"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "上下文工程",
+      "topics": [
+        "上下文工程"
+      ],
+      "question_type": "概念解释",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "信息选择、保真与预算。每轮选择组织任务所需指令、状态、证据与工具信息，预算内去重/摘要、原文可回查，保持新旧条件一致。",
+      "keywords": [
+        "Q-3652"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-2268"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "上下文工程"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：上下文工程。"
+    },
+    {
+      "id": "Q-2345",
+      "canonical_question": "Agent Runtime 如何实现和维护?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-2345",
+        "Q-2421"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "规划、推理与任务执行",
+      "topics": [
+        "规划、推理与任务执行"
+      ],
+      "question_type": "系统设计",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "执行生命周期与状态恢复。Runtime负责启动任务、调用模型与工具并保存中间状态；给每次执行分配ID，处理取消、超时、重试和恢复，避免重放副作用。",
+      "keywords": [
+        "Q-2421"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-2345"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "architect",
+      "tags": [
+        "Agent",
+        "规划"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent, 规划。"
+    },
+    {
+      "id": "Q-2361",
+      "canonical_question": "JVM 垃圾回收过程和核心机制是什么?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-2361",
+        "Q-2535"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Java、Spring 与 JVM",
+      "topics": [
+        "Java、Spring 与 JVM"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "对象可达性、回收方式与停顿。GC从根对象追踪可达对象，再按收集器执行标记、复制或整理；分代利用对象寿命差异，说明哪些阶段会暂停业务线程。",
+      "keywords": [
+        "Q-2535"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-2361"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "JVM",
+        "GC",
+        "Spring"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：jvm, gc, spring。"
+    },
+    {
+      "id": "Q-2433",
+      "canonical_question": "Redis 是单线程还是多线程,集群模式是否相同?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-2433",
+        "Q-1451"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Redis 与缓存",
+      "topics": [
+        "Redis 与缓存"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "命令执行与 I/O、集群并行的分工。单实例常见命令主要由主线程执行，网络I/O与后台任务可多线程；Cluster把数据分到独立实例，各节点并行不改变单节点核心模型。",
+      "keywords": [
+        "Q-1451"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-2433"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Redis"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：redis。"
+    },
+    {
+      "id": "Q-3153",
+      "canonical_question": "项目为什么选择 RabbitMQ,还有哪些替代方案?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3153",
+        "Q-3430"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "消息队列与实时通信",
+      "topics": [
+        "消息队列与实时通信"
+      ],
+      "question_type": "比较选型",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "消息语义与替代方案取舍。从项目路由、确认、重试或削峰需求解释RabbitMQ适配，拿Kafka、Redis队列等实际替代方案比较回放、吞吐和维护成本。",
+      "keywords": [
+        "Q-3430"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-3153"
+      ],
+      "updated_at": "2026-09-12",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Kafka",
+        "RabbitMQ",
+        "消息队列",
+        "Redis"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：kafka, rabbitmq, 消息队列。"
+    },
+    {
+      "id": "Q-3707",
+      "canonical_question": "什么是大模型幻觉?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3707",
+        "COL-WDN-EVALUATION-001"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering",
+        "training"
+      ],
+      "topic": "生成质量与幻觉治理",
+      "topics": [
+        "生成质量与幻觉治理",
+        "LLM 面试笔记 · 评测与幻觉"
+      ],
+      "question_type": "概念解释",
+      "level": "基础",
+      "upstream_priority": "优先准备",
+      "focus": "生成内容与事实、上下文偏离。例如资料只写支持退款，模型却编出“退款三分钟到账”；回答虽流畅，新增承诺没有事实或上下文支持。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-WDN-EVALUATION",
+          "title": "LLM 面试笔记 · 评测与幻觉"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3707",
+        "https://github.com/wdndev/llm_interview_note/blob/581d54dd9a72e1d0a4eb28ae50859db83901b783/09.%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B9%BB%E8%A7%89/1.%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%B9%BB%E8%A7%89.md#L3"
+      ],
+      "updated_at": "2026-11-18",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "幻觉治理"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：幻觉。"
+    },
+    {
+      "id": "Q-3750",
+      "canonical_question": "如何实现分布式环境下的并发控制与一致性?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3750",
+        "COL-MYL-AGENT-LINKS-079"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software",
+        "llm",
+        "rag",
+        "agent",
+        "ai_engineering",
+        "training"
+      ],
+      "topic": "分布式系统与一致性",
+      "topics": [
+        "分布式系统与一致性",
+        "Agent开发面试题"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "业务不变量与跨节点协调。先确定业务不变量与一致性目标，条件更新、锁或共识协调竞争，消息链路用幂等与补偿；故障后对账验证收敛或强一致边界。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3750",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/0ed3b862213219d842abbfcc52a705d0"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "幂等性",
+        "一致性"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：幂等, 一致性。"
+    },
+    {
+      "id": "Q-3760",
+      "canonical_question": "Tool Calling 的训练数据应包含哪些类型?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3760",
+        "COL-MYL-AGENT-LINKS-107"
+      ],
+      "source_type": "question",
+      "category": "training",
+      "category_title": "模型训练与对齐",
+      "categories": [
+        "training",
+        "llm",
+        "rag",
+        "agent",
+        "ai_engineering",
+        "software"
+      ],
+      "topic": "训练数据构建与治理",
+      "topics": [
+        "训练数据构建与治理",
+        "Agent开发面试题"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "工具选择、失败与续写覆盖。覆盖无需工具、单工具、多步依赖、参数缺失、工具失败与结果续写；保持调用ID和schema一致，训练选择与利用观察而非只拼正确JSON。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3760",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/73e1c1e031ee88da0566fb1521666485"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Tool Calling"
+      ],
+      "keep_reason": "属于 AI 应用工程与治理范畴，匹配核心增量方向。"
+    },
+    {
+      "id": "COL-AGENTGUIDE-DEVELOPMENT-038",
+      "canonical_question": "如何证明 Agent 比人工客服更好?设计评估方案",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "COL-AGENTGUIDE-DEVELOPMENT-038"
+      ],
+      "source_type": "collection_item",
+      "category": "llm",
+      "category_title": "模型基础与推理",
+      "categories": [
+        "llm",
+        "rag",
+        "agent",
+        "ai_engineering",
+        "training",
+        "software"
+      ],
+      "topic": "AgentGuide · 开发岗专项面试题",
+      "topics": [
+        "AgentGuide · 开发岗专项面试题"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-AGENTGUIDE-DEVELOPMENT",
+          "title": "AgentGuide · 开发岗专项面试题"
+        }
+      ],
+      "source_refs": [
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/06-development-specialized.md#L459"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "Agent"
+      ],
+      "keep_reason": "属于 AI 应用工程与治理范畴，匹配核心增量方向。"
+    },
+    {
+      "id": "Q-0068",
+      "canonical_question": "Spring Bean 的生命周期是什么?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0068"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Java、Spring 与 JVM",
+      "topics": [
+        "Java、Spring 与 JVM"
+      ],
+      "question_type": "原理机制",
+      "level": "基础",
+      "upstream_priority": "按岗位选读",
+      "focus": "Bean 创建、扩展与销毁。实例化、注入依赖后执行初始化回调和后处理，容器管理使用与销毁；代理可能由后处理器产生。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0068"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "JVM",
+        "Spring",
+        "bean"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：jvm, spring, bean。"
+    },
+    {
+      "id": "Q-0070",
+      "canonical_question": "Java 如何查找和加载类,如何加载来自网络的字节码?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0070"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Java、Spring 与 JVM",
+      "topics": [
+        "Java、Spring 与 JVM"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "类加载过程与字节码定义。类加载器查找字节码后定义、链接和初始化类；网络字节码先取得并验证来源，再由自定义加载器定义。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0070"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "JVM",
+        "类加载",
+        "Spring"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：jvm, 类加载, spring。"
+    },
+    {
+      "id": "Q-0071",
+      "canonical_question": "Python 多线程和 Java 多线程的核心区别是什么?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0071"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "并发与异步编程",
+      "topics": [
+        "并发与异步编程"
+      ],
+      "question_type": "比较选型",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "线程并行与解释器限制。传统 CPython 的 GIL 限制多个线程同时执行 Python 字节码，Java 线程可多核并行；I/O 等待和无 GIL 构建要另论。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0071"
+      ],
+      "updated_at": "2026-09-11",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "并发与异步编程"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：并发与异步编程。"
+    },
+    {
+      "id": "Q-0095",
+      "canonical_question": "多 Agent 系统如何保证路由准确和消息正确传递?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0095"
+      ],
+      "source_type": "question",
+      "category": "agent",
+      "category_title": "Agent 原理与系统",
+      "categories": [
+        "agent"
+      ],
+      "topic": "多 Agent 编排与协作",
+      "topics": [
+        "多 Agent 编排与协作"
+      ],
+      "question_type": "系统设计",
+      "level": "进阶",
+      "upstream_priority": "进阶补充",
+      "focus": "能力路由与消息关联。按能力与数据源路由，交接携 task_id、输入版本和所需上下文；返回时校验身份与状态，去重并处理超时。",
+      "keywords": [
+        "多 Agent",
+        "Multi-agent Routing"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0095"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P0",
+      "seniority": "architect",
+      "tags": [
+        "Agent",
+        "多Agent"
+      ],
+      "keep_reason": "命中 P0 核心维度（04-agent-rag-architecture），匹配特征：agent, 多 agent。"
+    },
+    {
+      "id": "Q-0237",
+      "canonical_question": "如何用 Redis 处理重复请求,并划分 Redis 与 MySQL 的数据存储职责?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0237"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "系统架构与业务设计",
+      "topics": [
+        "系统架构与业务设计"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "业务幂等与缓存、持久化分工。查询缓存可复用结果，写请求靠业务幂等键和数据库约束；Redis 存热点与短状态，MySQL 保存事务性权威记录。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0237"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "幂等性",
+        "Redis",
+        "MySQL"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：幂等, redis, mysql。"
+    },
+    {
+      "id": "Q-17850",
+      "canonical_question": "AI 网关如何在请求前后实施限流,并核对真实 Token 消耗?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-17850"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "性能、时延与成本",
+      "topics": [
+        "性能、时延与成本"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "预留额度与消费结算。请求前检查频率、并发和预计用量，结束或失败时按实际消耗结算，处理流式中断和并发扣减。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-17850"
+      ],
+      "updated_at": "2026-11-13",
+      "track": "03-ai-gateway-governance",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "AI网关",
+        "流式",
+        "限流"
+      ],
+      "keep_reason": "命中 P0 核心维度（03-ai-gateway-governance），匹配特征：ai 网关, 流式。"
+    },
+    {
+      "id": "Q-18336",
+      "canonical_question": "微服务的网关与用户服务分别承担哪些鉴权和用户职责?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-18336"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "安全与认证",
+      "topics": [
+        "安全与认证"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "入口验证与资源授权。说明身份、会话及用户数据的归属，网关传递可信身份，业务服务仍按资源和动作校验，避免绕过入口即越权。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-18336"
+      ],
+      "updated_at": "2026-11-13",
+      "track": "02-distributed-middleware",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "网关",
+        "微服务",
+        "鉴权"
+      ],
+      "keep_reason": "命中 P0 核心维度（02-distributed-middleware），匹配特征：网关, 微服务, 鉴权。"
+    },
+    {
+      "id": "Q-3935",
+      "canonical_question": "Java 中 sleep 和 wait 有什么区别?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3935"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "并发与异步编程",
+      "topics": [
+        "并发与异步编程"
+      ],
+      "question_type": "比较选型",
+      "level": "基础",
+      "upstream_priority": "优先准备",
+      "focus": "线程暂停与监视器等待。sleep是Thread静态方法、不会释放已持有监视器；wait属Object，需持该锁并释放它等待，唤醒后仍要重获，条件判断放循环。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-3935"
+      ],
+      "updated_at": "2026-09-27",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "并发与异步编程"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：并发与异步编程。"
+    },
+    {
+      "id": "Q-3982",
+      "canonical_question": "Spring 如何处理循环依赖,哪些循环依赖无法解决?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3982"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "Java、Spring 与 JVM",
+      "topics": [
+        "Java、Spring 与 JVM"
+      ],
+      "question_type": "原理机制",
+      "level": "进阶",
+      "upstream_priority": "优先准备",
+      "focus": "提前引用与循环依赖限制。允许循环时部分单例属性注入可借提前引用和三级缓存解决；构造器循环等无法靠此处理，Boot配置与代理会改变可用条件，不能默认都自动修。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-3982"
+      ],
+      "updated_at": "2026-09-27",
+      "track": "01-java-jvm-concurrency",
+      "priority": "P0",
+      "seniority": "senior",
+      "tags": [
+        "JVM",
+        "Spring",
+        "循环依赖"
+      ],
+      "keep_reason": "命中 P0 核心维度（01-java-jvm-concurrency），匹配特征：jvm, spring, 循环依赖。"
+    },
+    {
+      "id": "COL-AGENTGUIDE-RAG-010",
+      "canonical_question": "RAG 系统在实际部署中可能面临哪些挑战?",
+      "variants": [],
+      "frequency": 3,
+      "cluster_size": 1,
+      "source_ids": [
+        "COL-AGENTGUIDE-RAG-010",
+        "COL-DIDILILI-AI-89-065",
+        "COL-HELLO-AGENTS-INTERVIEW-063"
+      ],
+      "source_type": "collection_item",
+      "category": "llm",
+      "category_title": "模型基础与推理",
+      "categories": [
+        "llm",
+        "rag",
+        "agent",
+        "ai_engineering",
+        "software",
+        "career",
+        "training"
+      ],
+      "topic": "AgentGuide · RAG 系统面试题",
+      "topics": [
+        "AgentGuide · RAG 系统面试题",
+        "AI 智能体与大模型应用开发面试题库",
+        "Hello-Agents · LLM、VLM 与 Agent 面试题"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-AGENTGUIDE-RAG",
+          "title": "AgentGuide · RAG 系统面试题"
+        },
+        {
+          "id": "COL-DIDILILI-AI-89",
+          "title": "AI 智能体与大模型应用开发面试题库"
+        },
+        {
+          "id": "COL-HELLO-AGENTS-INTERVIEW",
+          "title": "Hello-Agents · LLM、VLM 与 Agent 面试题"
+        }
+      ],
+      "source_refs": [
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/02-rag-questions.md#L90",
+        "https://github.com/didilili/ai-agents-from-zero/blob/ea7f28ffe0b2c2650e3936f3bb591560225702b3/AI%E6%99%BA%E8%83%BD%E4%BD%93%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91%E9%9D%A2%E8%AF%95%E9%A2%98%E5%BA%93.md#L1468",
+        "https://github.com/datawhalechina/hello-agents/blob/36f583c233ea5cee4537ef93455702b55053af18/Extra-Chapter/Extra01-面试问题总结.md#L98"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "RAG"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：rag。"
+    },
+    {
+      "id": "COL-JAVAGUIDE-AI-BODY-RAG-058",
+      "canonical_question": "RAG 场景为什么需要向量数据库?",
+      "variants": [],
+      "frequency": 3,
+      "cluster_size": 1,
+      "source_ids": [
+        "COL-JAVAGUIDE-AI-BODY-RAG-058",
+        "COL-JAVAGUIDE-AI-BODY-RAG-071",
+        "COL-JAVAGUIDE-RAG-013"
+      ],
+      "source_type": "collection_item",
+      "category": "llm",
+      "category_title": "模型基础与推理",
+      "categories": [
+        "llm",
+        "rag"
+      ],
+      "topic": "JavaGuide · 检索与知识工程问答",
+      "topics": [
+        "JavaGuide · 检索与知识工程问答",
+        "JavaGuide · RAG 面试题"
+      ],
+      "question_type": "",
+      "level": "",
+      "upstream_priority": "",
+      "focus": "",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-JAVAGUIDE-AI-BODY-RAG",
+          "title": "JavaGuide · 检索与知识工程问答"
+        },
+        {
+          "id": "COL-JAVAGUIDE-RAG",
+          "title": "JavaGuide · RAG 面试题"
+        }
+      ],
+      "source_refs": [
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/rag/rag-vector-store.md#L32",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/rag/rag-vector-store.md#L446",
+        "https://github.com/Snailclimb/JavaGuide/blob/50f02a5984c062fe7221629d0a6a40ec15c26fd7/docs/ai/interview-questions/rag-interview-questions.md#L46"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "RAG",
+        "向量数据库"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：rag, 向量数据库。"
+    },
+    {
+      "id": "Q-0543",
+      "canonical_question": "如何设计 RAG 评估方案和指标?",
+      "variants": [
+        "如何评估 RAG?",
+        "如何评估rag"
+      ],
+      "frequency": 3,
+      "cluster_size": 2,
+      "source_ids": [
+        "Q-0543",
+        "COL-AGENTGUIDE-EXT-FRONTIER-DATA-AND-EVALUATION-007",
+        "COL-AIGC-COMPANY-WENGE-010"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "ai_engineering",
+        "training",
+        "career"
+      ],
+      "topic": "RAG 评测与故障排查",
+      "topics": [
+        "RAG 评测与故障排查",
+        "AgentGuide · 数据与评测面试指南",
+        "AIGC 面试宝典 · 中科闻歌高频面试题"
+      ],
+      "question_type": "效果评估",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "检索、生成与端到端评估。带答案与证据的问题集分别测检索召回/排序、生成忠实与正确，再看端到端成功、延迟和成本。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-AGENTGUIDE-EXT-FRONTIER-DATA-AND-EVALUATION",
+          "title": "AgentGuide · 数据与评测面试指南"
+        },
+        {
+          "id": "COL-AIGC-COMPANY-WENGE",
+          "title": "AIGC 面试宝典 · 中科闻歌高频面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-0543",
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/04-interview/23-frontier-interview-guides/data-and-evaluation.md#L110",
+        "https://github.com/WeThinkIn/AIGC-Interview-Book/blob/275fdf1eeb65e3b233081d3b8e74ff5d8eeb2e03/%E5%A4%A7%E5%8E%82%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98%EF%BC%88%E5%AE%9E%E6%97%B6%E6%9B%B4%E6%96%B0%EF%BC%89/%E4%B8%AD%E7%A7%91%E9%97%BB%E6%AD%8C%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98.md#L81"
+      ],
+      "updated_at": "2026-11-04",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "RAG",
+        "Eval评测"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：rag。"
+    },
+    {
+      "id": "Q-3742",
+      "canonical_question": "RAG 系统的主要组成模块有哪些?",
+      "variants": [
+        "如何评估一个 RAG 系统?"
+      ],
+      "frequency": 3,
+      "cluster_size": 2,
+      "source_ids": [
+        "Q-3742",
+        "COL-MYL-AGENT-LINKS-035",
+        "COL-AGENTGUIDE-EXT-CHAPTER-EVAL-HARNESS-008"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "agent",
+        "ai_engineering",
+        "training",
+        "software"
+      ],
+      "topic": "RAG 架构与生成链路",
+      "topics": [
+        "RAG 架构与生成链路",
+        "Agent开发面试题",
+        "AgentGuide · Evaluation Harness 面试问答"
+      ],
+      "question_type": "方案设计",
+      "level": "基础",
+      "upstream_priority": "按岗位选读",
+      "focus": "入库、召回、重排与生成。入库侧解析、切分、编码建索引，查询侧召回与重排构造上下文，生成后校证据与引用；每步带来源，分开评估检索与回答错误。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        },
+        {
+          "id": "COL-AGENTGUIDE-EXT-CHAPTER-EVAL-HARNESS",
+          "title": "AgentGuide · Evaluation Harness 面试问答"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3742",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/770d36e7f275cf1507cec8389b8cf32f",
+        "https://github.com/adongwanai/AgentGuide/blob/663d91056d20823e2a2084b8e6a88c7706e8aa85/docs/02-tech-stack/26-agent-evaluation-harness-guide.md#L2728"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "RAG",
+        "切分",
+        "Rerank"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：rag, 切分, 重排。"
+    },
+    {
+      "id": "Q-0282",
+      "canonical_question": "知识库如何构建?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0282",
+        "COL-AIGC-COMPANY-ALIBABA-006"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "agent",
+        "ai_engineering",
+        "training",
+        "software",
+        "coding",
+        "career"
+      ],
+      "topic": "文档解析与清洗",
+      "topics": [
+        "文档解析与清洗",
+        "AIGC Interview Book · 阿里巴巴问答汇编"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "知识入库、更新与可用性验证。从可信资料接入，解析清洗切分并保留来源权限，构建索引；增量更新后用带证据的问题集检验可用性。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-AIGC-COMPANY-ALIBABA",
+          "title": "AIGC Interview Book · 阿里巴巴问答汇编"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-0282",
+        "https://github.com/WeThinkIn/AIGC-Interview-Book/blob/275fdf1eeb65e3b233081d3b8e74ff5d8eeb2e03/%E5%A4%A7%E5%8E%82%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98%EF%BC%88%E5%AE%9E%E6%97%B6%E6%9B%B4%E6%96%B0%EF%BC%89/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4%E9%AB%98%E9%A2%91%E9%9D%A2%E8%AF%95%E9%A2%98.md#L203"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "切分",
+        "知识库",
+        "增量更新"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：切分, 知识库, 增量更新。"
+    },
+    {
+      "id": "Q-0540",
+      "canonical_question": "RAG 如何动态且不停服地更新知识库?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0540",
+        "Q-0619"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag"
+      ],
+      "topic": "知识更新、版本与权限",
+      "topics": [
+        "知识更新、版本与权限"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "增量构建与索引版本切换。增量任务记录文档版本，后台构建并校验新索引，查询切到完整版本；删除和权限变更同步失效，保留回退。",
+      "keywords": [
+        "Q-0619"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0540"
+      ],
+      "updated_at": "2026-10-19",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "RAG",
+        "知识库"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：rag, 知识库。"
+    },
+    {
+      "id": "Q-0775",
+      "canonical_question": "业界通常如何处理长视频理解?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0775",
+        "COL-ZERO2AGENT-TRAINING-AND-DATA-076"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "agent",
+        "ai_engineering",
+        "training",
+        "career"
+      ],
+      "topic": "多模态文档处理",
+      "topics": [
+        "多模态文档处理",
+        "zero2Agent · 训练、数据与模型优化：从数据清洗到 LoRA"
+      ],
+      "question_type": "比较选型",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "视觉、语音证据与长程聚合。先选帧/ASR/OCR 提证据，再分段理解、分层摘要或按问检索；长依赖需跨段状态与原始位置引用。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-ZERO2AGENT-TRAINING-AND-DATA",
+          "title": "zero2Agent · 训练、数据与模型优化：从数据清洗到 LoRA"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-0775",
+        "https://github.com/ranxi2001/zero2Agent/blob/0c0eb7693105d281b146bb98f3a7f30da6f1ceea/learn-agent-interview/10-training-and-data/index.md#L3087"
+      ],
+      "updated_at": "2026-09-12",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "多模态文档处理"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：多模态文档处理。"
+    },
+    {
+      "id": "Q-1276",
+      "canonical_question": "线上接口由毫秒级变慢或超时时,如何排查?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-1276",
+        "Q-2417"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "系统架构与业务设计",
+      "topics": [
+        "系统架构与业务设计"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "慢请求链路与依赖等待。记录慢请求并拆网关、应用、锁和依赖耗时，关联发布/流量；先保护服务再改瓶颈并同负载复测。",
+      "keywords": [
+        "Q-2417"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-1276"
+      ],
+      "updated_at": "2026-09-12",
+      "track": "05-coding-system-design",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "架构"
+      ],
+      "keep_reason": "命中 P1 重点维度（05-coding-system-design），匹配特征：架构。"
+    },
+    {
+      "id": "Q-3743",
+      "canonical_question": "为什么需要向量数据库?与传统数据库有何区别?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3743",
+        "COL-MYL-AGENT-LINKS-038"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "agent",
+        "ai_engineering",
+        "training",
+        "software"
+      ],
+      "topic": "向量数据库与索引",
+      "topics": [
+        "向量数据库与索引",
+        "Agent开发面试题"
+      ],
+      "question_type": "比较选型",
+      "level": "基础",
+      "upstream_priority": "按岗位选读",
+      "focus": "高维近邻与结构化事务需求。向量库为高维近邻检索提供索引和服务能力，传统关系库擅事务与结构查询且也可扩展向量；按语义检索规模与维护需求选。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3743",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/459a015a4a66c69683ad5f2898ebe608"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "向量数据库"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：向量数据库。"
+    },
+    {
+      "id": "Q-3744",
+      "canonical_question": "如何处理 RAG 中上下文过长或不相关信息干扰问题?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3744",
+        "COL-MYL-AGENT-LINKS-044"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "agent",
+        "ai_engineering",
+        "training",
+        "software"
+      ],
+      "topic": "RAG 评测与故障排查",
+      "topics": [
+        "RAG 评测与故障排查",
+        "Agent开发面试题"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "上下文噪声、冗余与证据覆盖。从坏例查是否召回过多、重复或主题偏离，过滤去重与重排后只注入必要证据；长资料分步处理并核关键约束未被压缩掉。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3744",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/d89e99283445fbd6fbabfa4539f82a02"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "RAG",
+        "Rerank",
+        "Eval评测"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：rag, 重排。"
+    },
+    {
+      "id": "Q-3745",
+      "canonical_question": "如何将结构化数据库(SQL)和非结构化文档结合进行混合检索?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-3745",
+        "COL-MYL-AGENT-LINKS-049"
+      ],
+      "source_type": "question",
+      "category": "rag",
+      "category_title": "RAG 与知识系统",
+      "categories": [
+        "rag",
+        "llm",
+        "agent",
+        "ai_engineering",
+        "training",
+        "software"
+      ],
+      "topic": "结构化知识与 Text-to-SQL",
+      "topics": [
+        "结构化知识与 Text-to-SQL",
+        "Agent开发面试题"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "结构化计算与文档证据关联。把查询拆为SQL统计或过滤与文档证据召回，以商品或业务ID关联结果；SQL用只读权限和成本限制，文档按相同用户范围过滤。",
+      "keywords": [],
+      "collections": [
+        {
+          "id": "COL-MYL-AGENT-LINKS",
+          "title": "Agent开发面试题"
+        }
+      ],
+      "source_refs": [
+        "https://mianstack.com/question/q-3745",
+        "https://www.yuque.com/camellia-6ti1v/nof1i8/7cdcf14529d78b92925bf74387c67b36"
+      ],
+      "updated_at": "2026-09-14",
+      "track": "04-agent-rag-architecture",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "混合检索",
+        "Text-to-SQL",
+        "SQL调优"
+      ],
+      "keep_reason": "命中 P1 重点维度（04-agent-rag-architecture），匹配特征：混合检索, text-to-sql。"
+    },
+    {
+      "id": "Q-0134",
+      "canonical_question": "为什么进行服务重构,流量如何切换?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0134"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "系统架构与业务设计",
+      "topics": [
+        "系统架构与业务设计"
+      ],
+      "question_type": "系统设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "重构收益与渐进切流。用已有耦合或性能问题说明重构目标；新旧服务并行兼容，小流量验证后逐步切换，异常退回旧链路。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0134"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "05-coding-system-design",
+      "priority": "P1",
+      "seniority": "architect",
+      "tags": [
+        "架构"
+      ],
+      "keep_reason": "命中 P1 重点维度（05-coding-system-design），匹配特征：架构。"
+    },
+    {
+      "id": "Q-0136",
+      "canonical_question": "项目中的负载均衡如何实现?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0136"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "系统架构与业务设计",
+      "topics": [
+        "系统架构与业务设计"
+      ],
+      "question_type": "系统设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "请求分配与实例健康。入口按轮询或负载分请求到健康实例，结合无状态会话、健康检查和超时；有状态连接需说明会话归属。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0136"
+      ],
+      "updated_at": "2026-09-10",
+      "track": "05-coding-system-design",
+      "priority": "P1",
+      "seniority": "architect",
+      "tags": [
+        "架构"
+      ],
+      "keep_reason": "命中 P1 重点维度（05-coding-system-design），匹配特征：架构。"
+    },
+    {
+      "id": "Q-0192",
+      "canonical_question": "DNS 只解析出一个 IP 时如何映射后端集群,Nginx 如何部署?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0192"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "系统架构与业务设计",
+      "topics": [
+        "系统架构与业务设计"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "统一入口与后端负载分发。DNS 的单 IP 指向负载均衡入口，Nginx 再按 upstream 转发后端；入口本身需高可用或由云负载均衡承接。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0192"
+      ],
+      "updated_at": "2026-09-12",
+      "track": "05-coding-system-design",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "高可用",
+        "架构"
+      ],
+      "keep_reason": "命中 P1 重点维度（05-coding-system-design），匹配特征：高可用, 架构。"
+    },
+    {
+      "id": "Q-0241",
+      "canonical_question": "聊天记录查询超时时,如何通过监控和链路追踪定位 Redis 锁冲突?",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0241"
+      ],
+      "source_type": "question",
+      "category": "software",
+      "category_title": "软件工程基础",
+      "categories": [
+        "software"
+      ],
+      "topic": "系统架构与业务设计",
+      "topics": [
+        "系统架构与业务设计"
+      ],
+      "question_type": "故障排查",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "锁等待链路与热点归因。从超时请求 trace 找锁等待跨度，关联锁键、持锁时长和调用栈，确认是否同一热点键或持锁范围过大。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0241"
+      ],
+      "updated_at": "2026-09-12",
+      "track": "05-coding-system-design",
+      "priority": "P1",
+      "seniority": "senior",
+      "tags": [
+        "架构",
+        "Redis"
+      ],
+      "keep_reason": "命中 P1 重点维度（05-coding-system-design），匹配特征：架构。"
+    },
+    {
+      "id": "Q-0054",
+      "canonical_question": "Agent 上线后延迟或吞吐不达标时,如何优化执行效率?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0054",
+        "Q-2903"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "性能、时延与成本",
+      "topics": [
+        "性能、时延与成本"
+      ],
+      "question_type": "方案设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "执行瓶颈与质量、效率权衡。用 trace 找耗时段：独立工具并行、稳定结果缓存、简单步骤用小模型；比较优化前后的质量、延迟与吞吐。",
+      "keywords": [
+        "Q-2903"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0054"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "05-coding-system-design",
+      "priority": "P2",
+      "seniority": "senior",
+      "tags": [
+        "吞吐",
+        "延迟",
+        "Agent"
+      ],
+      "keep_reason": "命中 P2 保底维度（05-coding-system-design），匹配特征：吞吐, 延迟。"
+    },
+    {
+      "id": "Q-0107",
+      "canonical_question": "项目如何从本地部署到云端并完成上线?",
+      "variants": [],
+      "frequency": 2,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0107",
+        "Q-1275"
+      ],
+      "source_type": "question",
+      "category": "ai_engineering",
+      "category_title": "AI 应用工程与治理",
+      "categories": [
+        "ai_engineering"
+      ],
+      "topic": "模型服务、部署与交付",
+      "topics": [
+        "模型服务、部署与交付"
+      ],
+      "question_type": "系统设计",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "云端交付与版本切换。固定依赖构建镜像，配置云端网络、密钥和数据，先验证新版本再切流；保留旧版本及数据兼容回退路径。",
+      "keywords": [
+        "Q-1275"
+      ],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0107"
+      ],
+      "updated_at": "2026-10-17",
+      "track": "05-coding-system-design",
+      "priority": "P2",
+      "seniority": "senior",
+      "tags": [
+        "模型服务、部署与交付"
+      ],
+      "keep_reason": "命中 P2 保底维度（05-coding-system-design），匹配特征：模型服务、部署与交付。"
+    },
+    {
+      "id": "Q-0008",
+      "canonical_question": "实现一个限制最大并发数的任务调度器。",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0008"
+      ],
+      "source_type": "question",
+      "category": "coding",
+      "category_title": "算法与编程题",
+      "categories": [
+        "coding"
+      ],
+      "topic": "并发、文件与工程编码",
+      "topics": [
+        "并发、文件与工程编码"
+      ],
+      "question_type": "代码题",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "并发名额控制与任务补位。启动不超过 limit 个 worker，任务结束就领取下一项；结果按输入下标保存，失败也释放执行名额。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0008"
+      ],
+      "updated_at": "2026-10-18",
+      "track": "05-coding-system-design",
+      "priority": "P2",
+      "seniority": "senior",
+      "tags": [
+        "并发、文件与工程编码"
+      ],
+      "keep_reason": "命中 P2 保底维度（05-coding-system-design），匹配特征：并发、文件与工程编码。"
+    },
+    {
+      "id": "Q-0146",
+      "canonical_question": "实现带超时时间和超时次数限制的 Promise 重试。",
+      "variants": [],
+      "frequency": 1,
+      "cluster_size": 1,
+      "source_ids": [
+        "Q-0146"
+      ],
+      "source_type": "question",
+      "category": "coding",
+      "category_title": "算法与编程题",
+      "categories": [
+        "coding"
+      ],
+      "topic": "并发、文件与工程编码",
+      "topics": [
+        "并发、文件与工程编码"
+      ],
+      "question_type": "代码题",
+      "level": "进阶",
+      "upstream_priority": "按岗位选读",
+      "focus": "超时计数、重试与底层取消。给每次任务包超时计时器，成功清理计时器，超时后按约定计数重试；超时不等于底层任务已取消。",
+      "keywords": [],
+      "collections": [],
+      "source_refs": [
+        "https://mianstack.com/question/q-0146"
+      ],
+      "updated_at": "2026-10-27",
+      "track": "05-coding-system-design",
+      "priority": "P2",
+      "seniority": "senior",
+      "tags": [
+        "并发、文件与工程编码"
+      ],
+      "keep_reason": "命中 P2 保底维度（05-coding-system-design），匹配特征：并发、文件与工程编码。"
+    }
+  ]
+}
