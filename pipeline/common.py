@@ -33,6 +33,8 @@ VALID_TRACKS = (
     "03-ai-gateway-governance",
     "04-agent-rag-architecture",
     "05-coding-system-design",
+    "06-cloud-native-devops",
+    "07-fullstack-engineering",
     "skip",
 )
 

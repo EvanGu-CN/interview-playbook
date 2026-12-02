@@ -166,6 +166,7 @@ function main() {
       track: String(meta.track || item.track || '05-coding-system-design'),
       priority: String(meta.priority || item.priority || 'P2'),
       seniority: String(item.seniority || 'senior'),
+      valueScore: Number(item.value_score || 0),
       tags,
       frequency: Math.max(Number(meta.frequency || 0), Number(item.frequency || 1)),
       sourceIds,
@@ -210,6 +211,8 @@ function main() {
   mergedQuestions.sort((a, b) => {
     const pDiff = (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9)
     if (pDiff !== 0) return pDiff
+    const vDiff = (b.valueScore ?? 0) - (a.valueScore ?? 0)
+    if (vDiff !== 0) return vDiff
     if (b.frequency !== a.frequency) return b.frequency - a.frequency
     return a.id.localeCompare(b.id)
   })

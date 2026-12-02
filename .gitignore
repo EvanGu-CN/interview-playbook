@@ -5,6 +5,8 @@
 
 # Pipeline intermediate cache
 index/cache/
+index/raw_parsed.json
+index/clustered.json
 *.tmp
 
 # Python

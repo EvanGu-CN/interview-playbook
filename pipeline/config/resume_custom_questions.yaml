@@ -1,0 +1,228 @@
+questions:
+  - id: "RESUME-001"
+    canonical_question: "企业级容器镜像平台（Harbor）如何设计全球分发、P2P 加速、镜像预热与镜像签名安全治理?"
+    track: "06-cloud-native-devops"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "Harbor"
+      - "Kubernetes"
+      - "Docker"
+      - "P2P加速"
+      - "镜像安全"
+    frequency: 5
+    value_score: 98
+    focus: "荣耀云原生 PaaS：多云异构镜像分发、P2P 传输优化、基础镜像 CVE 治理与镜像签名验签准入"
+    variants:
+      - "大规模 Kubernetes 集群下多节点同时拉取大镜像如何避免 Harbor 带宽打满和调度慢？"
+      - "如何建设基础镜像安全基线、镜像漏洞扫描门禁与不可变镜像签名体系？"
+    keep_reason: "简历核心项目【荣耀云原生 PaaS】：主导镜像能力、全球分发、基础镜像安全维护及 P2P 加速/预热/签名预研，云原生赛道必考深挖题。"
+
+  - id: "RESUME-002"
+    canonical_question: "大规模 Jenkins 调度插件出现 OOM、锁竞争、标签积压与 Agent 状态异常时如何定位与治理，如何设计外部资源调度服务?"
+    track: "06-cloud-native-devops"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "Jenkins"
+      - "资源调度"
+      - "Redis"
+      - "Kafka"
+      - "OOM排查"
+    frequency: 5
+    value_score: 98
+    focus: "华为天擎资源调度：Jenkins Queue/Computer 锁竞争与内存泄漏排查、Redis 高可用状态机与节点隔离、Docker 动态调度"
+    variants:
+      - "Jenkins Master 在高并发构建场景下为什么容易发生锁竞争和堆内存溢出，如何重构调度链路？"
+      - "如何基于 Redis（IP 哈希散列 + Pipeline）与健康检查机制构建高可用的构建资源调度服务？"
+    keep_reason: "简历核心项目【天擎资源调度系统】：直接对应 Jenkins 源码定位 OOM/锁竞争、Redis 节点状态机与 Docker 调度，P0 核心差异化题。"
+
+  - id: "RESUME-003"
+    canonical_question: "如何设计生产级 Java 在线诊断平台（Arthas 可视化操作 + 线程栈/堆 Dump 离线生成下载），并保障线上稳定性与安全隔离?"
+    track: "01-java-jvm-concurrency"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "Arthas"
+      - "JVM"
+      - "线上排障"
+      - "jstack"
+      - "PaaS"
+    frequency: 5
+    value_score: 97
+    focus: "荣耀云原生 PaaS 在线诊断能力：Attach 机制与字节码增强风险控制、Pod 隔离安全边界、Dump 异步转储与带宽/磁盘限流"
+    variants:
+      - "在多租户 PaaS 平台中如何安全地向容器内 Java 进程注入 Arthas 并防止误操作导致生产故障？"
+      - "为什么生产环境执行 Heap Dump 会触发长 STW，离线 Dump 与下载链路应该如何设计？"
+    keep_reason: "简历核心亮点【荣耀云原生 PaaS Java 在线诊断能力】：将 JVM 排障与 PaaS 平台工程结合的高含金量面试主线题。"
+
+  - id: "RESUME-004"
+    canonical_question: "大批量历史数据迁移（如 WMS 历史数据或半年前终态订单归档）如何基于 Batch Update 与 LastProcessedId 实现断点续跑、限速与版本兼容?"
+    track: "05-coding-system-design"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "数据迁移"
+      - "断点续跑"
+      - "SQL调优"
+      - "幂等性"
+      - "高可用"
+    frequency: 5
+    value_score: 97
+    focus: "CargoWise WMS 迁移与荣耀商城历史订单迁移：Keyset 分页 vs Offset 深分页、LastProcessedId 检查点、幂等批处理、双写与版本灰度"
+    variants:
+      - "千万级以上表做历史数据迁移和冷热分离归档时，如何避免大事务锁表、主从延迟和重复迁移？"
+      - "数据迁移任务中途宕机或需要跨版本兼容结构变更时，如何设计幂等检查点与回滚预案？"
+    keep_reason: "横跨【CargoWise WMS Transformation 迁移】与【荣耀商城半年终态订单迁移】两大核心简历经历，面试极高频深挖。"
+
+  - id: "RESUME-005"
+    canonical_question: "集群元数据同步耗时从 5 分钟优化到 3 秒的典型路径：慢 SQL、索引、批量写入与线程池并发改造中如何兼顾数据一致性?"
+    track: "02-distributed-middleware"
+    priority: "P0"
+    seniority: "senior"
+    tags:
+      - "SQL调优"
+      - "线程池"
+      - "批量写入"
+      - "索引"
+      - "性能优化"
+    frequency: 5
+    value_score: 96
+    focus: "流水线资源管理平台重构：N+1 查询与执行计划消除、JDBC RewriteBatchedStatements/Batch Update、线程池分片并发与增量/全量一致性校验"
+    variants:
+      - "同步任务存在大量单条查库与串行外部 API 拉取时，如何系统性定位耗时瓶颈并做到数量级加速？"
+      - "多线程并发批量同步写入数据库时，如何避免死锁、部分失败脏数据以及数据库连接池打爆？"
+    keep_reason: "简历强量化成果【同步耗时 5 分钟 -> 3 秒】：几乎每场技术面都会追问具体怎么测、怎么改、怎么保准确。"
+
+  - id: "RESUME-006"
+    canonical_question: "如何从零设计多渠道支付稽核对账中心（订单中心/支付中心/支付宝/微信），高效处理长短款差异与状态收敛?"
+    track: "05-coding-system-design"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "对账"
+      - "支付稽核"
+      - "系统设计"
+      - "分布式事务"
+      - "幂等性"
+    frequency: 5
+    value_score: 96
+    focus: "江苏联通中台稽核中心：T+1/准实时对账文件解析、跨日切时间窗边界、分片核对算法、长短款差错自动重试与人工挂账处置"
+    variants:
+      - "当业务订单状态与支付宝/微信渠道账单因跨零点日切或回调延迟出现不一致时，对账系统如何识别真假差异？"
+      - "海量交易流水做多方对账时，内存装不下全量流水怎么办，如何设计分片与增量核对流程？"
+    keep_reason: "简历独立设计项目【中台稽核中心】+【通联支付金融背景】，体现业务建模与资金一致性功底的核心系统设计题。"
+
+  - id: "RESUME-007"
+    canonical_question: "高并发应急批处理系统（文件异步分组入库 + Redis 计数器 + Kafka 分区并行 + XXL-JOB 补偿）如何保障吞吐与最终一致性?"
+    track: "02-distributed-middleware"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "Kafka"
+      - "Redis"
+      - "XXL-JOB"
+      - "最终一致性"
+      - "高并发"
+    frequency: 5
+    value_score: 95
+    focus: "江苏联通【信控紧急开机工具】：大文件分片流式入库、Redis 原子计数防漏记、Kafka 分区均衡与幂等消费、XXL-JOB 扫描超时补偿收敛"
+    variants:
+      - "批量导入几十万用户任务并异步下发执行时，如何避免 Redis 计数丢失、任务卡在“执行中”以及下游过载？"
+      - "Kafka 分区消费配合容器扩缩容提升吞吐时，分区数、消费者组与下游限流之间如何匹配？"
+    keep_reason: "简历高并发代表作【信控紧急开机工具】：串联 Nacos/Gateway/Redis/Kafka/XXL-JOB/Docker，极适合考察全链路一致性。"
+
+  - id: "RESUME-008"
+    canonical_question: "商城订单中心按 userId 做水平分库分表与一致性 Hash 路由时，如何解决跨用户维度查询（商家/运营后台）与平滑扩容迁移?"
+    track: "02-distributed-middleware"
+    priority: "P0"
+    seniority: "architect"
+    tags:
+      - "分库分表"
+      - "一致性Hash"
+      - "订单中心"
+      - "RocketMQ"
+      - "MySQL"
+    frequency: 5
+    value_score: 96
+    focus: "【荣耀商城订单中心】：基于 userId 的一致性 Hash 分片、基因法（订单号嵌入 userId 后缀）、异构索引同步 ES/宽表、双写扩容迁移"
+    variants:
+      - "订单表按 userId 分片后，用 orderId 查单或运营按时间范围/状态分页查询怎么做？"
+      - "从普通取模切换到一致性 Hash 或分库扩容翻倍时，如何实现不停机平滑迁移与数据比对？"
+    keep_reason: "简历核心项目【荣耀商城订单中心 Owner】：考察高并发电商订单架构与分库分表工程取舍的必考题。"
+
+  - id: "RESUME-009"
+    canonical_question: "在数千万行级 Monorepo 中如何落地 TDD、集成测试与 Mock 隔离，并通过远程构建与自动化流水线兼顾质量与合入效率?"
+    track: "06-cloud-native-devops"
+    priority: "P1"
+    seniority: "senior"
+    tags:
+      - "TDD"
+      - "Monorepo"
+      - "CI/CD"
+      - "Mock"
+      - "集成测试"
+    frequency: 4
+    value_score: 88
+    focus: "【CargoWise 千万行级 Monorepo 工程实践】：真实业务集成测试 vs Mock 边界、受影响测试筛选（Affected Graph）、远程分布式构建与合并队列"
+    variants:
+      - "大型 Monorepo 代码库每次改动都跑全量回归太慢，如何设计变更影响分析、分层测试与自动化合入门禁？"
+      - "TDD 实践中如何权衡真实数据库/域模型集成测试与外部依赖 Mock，避免测试脆弱性？"
+    keep_reason: "简历近期外企核心工程亮点【CargoWise 千万行级 Monorepo + TDD + DAT 流水线】，体现工程规范与质量文化。"
+
+  - id: "RESUME-010"
+    canonical_question: "全栈架构中 GraphQL 与 REST API 如何选型？在 PaaS 控制台场景下如何治理 GraphQL 的 N+1 查询、Schema 演进与权限控制?"
+    track: "07-fullstack-engineering"
+    priority: "P1"
+    seniority: "senior"
+    tags:
+      - "GraphQL"
+      - "REST"
+      - "React"
+      - "全栈"
+      - "API设计"
+    frequency: 4
+    value_score: 86
+    focus: "【荣耀 PaaS 平台 React + GraphQL + KiteX】：BFF 数据聚合、DataLoader 批处理解决 N+1、查询复杂度/深度限流、字段级鉴权"
+    variants:
+      - "PaaS 控制台多资源聚合展示场景为什么会考虑 GraphQL，它相比 REST + BFF 有哪些坑？"
+      - "如何防止恶意或复杂嵌套的 GraphQL 查询把后端服务和数据库拖垮？"
+    keep_reason: "简历明确技能与项目技术栈【React + GraphQL + REST API】，填补上游 mianstack GraphQL 0 题空白。"
+
+  - id: "RESUME-011"
+    canonical_question: "微信小程序全栈工程架构如何设计？重点涵盖双线程模型、登录态与鉴权、分包与首屏优化以及弱网并发治理"
+    track: "07-fullstack-engineering"
+    priority: "P1"
+    seniority: "senior"
+    tags:
+      - "微信小程序"
+      - "全栈"
+      - "Vue 3"
+      - "TypeScript"
+      - "性能优化"
+    frequency: 4
+    value_score: 85
+    focus: "简历【擅长微信小程序开发 & 前后端协同】：逻辑层/视图层双线程通信优化、wx.login 静默续期与并发 401 刷新锁、分包预下载与接口幂等"
+    variants:
+      - "小程序页面打开并发请求时 AccessToken 过期，如何避免多次重复登录踢掉状态？"
+      - "微信小程序主包体积受限时，如何做分包拆解、数据预拉取与 setData 通信性能优化？"
+    keep_reason: "简历明确标注【擅长微信小程序开发】，且求职方向包含【全栈开发】，高频全栈必考场景。"
+
+  - id: "RESUME-012"
+    canonical_question: "团队高频使用 Claude Code / Codex 等 AI Coding 工具落地复杂需求时，如何通过 Spec、上下文管理、人工 Code Review 与自动化测试构建质量防线?"
+    track: "03-ai-gateway-governance"
+    priority: "P0"
+    seniority: "senior"
+    tags:
+      - "Claude Code"
+      - "Codex"
+      - "AI Coding"
+      - "Code Review"
+      - "TDD"
+    frequency: 5
+    value_score: 96
+    focus: "简历【AI 辅助开发（Claude Code/Codex）+ 人工 CR + 自动化测试】：Spec 驱动拆解、CLAUDE.md/Rules 上下文约束、AI 幻觉与边界漏测审查、TDD 验证闭环"
+    variants:
+      - "在大型存量业务代码库中使用 Claude Code 或 Codex 进行重构和开发时，最容易出现什么质量风险，如何闭环？"
+      - "如何结合 TDD 与自动化回归门禁，把 AI Coding 从个人提效工具变成可信的工程交付流程？"
+    keep_reason: "简历【相关技能 · AI 辅助开发】核心增量，高度契合当前 AI Agent 工程化与研发效能岗位高频考察点。"

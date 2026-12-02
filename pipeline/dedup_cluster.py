@@ -11,13 +11,13 @@ Supports:
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+from scipy import sparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 
@@ -52,14 +52,15 @@ def _completeness_score(item: dict[str, Any]) -> tuple[int, int, int]:
     return (is_q, has_qmark, length_score)
 
 
-def _compute_tfidf_vectors(texts: list[str], ngram_range: tuple[int, int] = (2, 4)) -> np.ndarray:
-    """Build L2-normalized combined char_wb + word token TF-IDF dense matrix."""
+def _compute_tfidf_vectors(texts: list[str], ngram_range: tuple[int, int] = (2, 4)) -> sparse.csr_matrix:
+    """Build L2-normalized combined char_wb + word token TF-IDF sparse CSR matrix."""
     normed = [normalize_for_similarity(t) for t in texts]
+    min_df = 2 if len(texts) >= 500 else 1
     char_vec = TfidfVectorizer(
         analyzer="char_wb",
         ngram_range=ngram_range,
         sublinear_tf=True,
-        min_df=1,
+        min_df=min_df,
     )
     char_mat = char_vec.fit_transform(normed)
 
@@ -67,18 +68,16 @@ def _compute_tfidf_vectors(texts: list[str], ngram_range: tuple[int, int] = (2, 
         token_pattern=r"(?u)[a-z0-9_+#]+",
         ngram_range=(1, 2),
         sublinear_tf=True,
-        min_df=1,
+        min_df=min_df,
     )
     try:
         word_mat = word_vec.fit_transform(normed)
         # Upweight technical English/alphanumeric tokens slightly alongside Chinese char n-grams
-        from scipy.sparse import hstack
-
-        combined = hstack([char_mat * 1.0, word_mat * 1.25])
+        combined = sparse.hstack([char_mat * 1.0, word_mat * 1.25], format="csr")
     except ValueError:
-        combined = char_mat
+        combined = char_mat.tocsr()
 
-    return normalize(combined, norm="l2").toarray().astype(np.float32)
+    return normalize(combined, norm="l2").astype(np.float32)
 
 
 def _compute_api_embeddings(
@@ -129,9 +128,90 @@ def _compute_sbert_embeddings(items: list[dict[str, Any]]) -> np.ndarray:
     return np.asarray(embs, dtype=np.float32)
 
 
+def _cluster_sparse_ordered(
+    ordered_indices: list[int],
+    vectors: sparse.csr_matrix,
+    threshold: float,
+    chunk_size: int = 1024,
+) -> list[list[int]]:
+    """Mathematically equivalent chunked sparse medoid clustering without dense O(N^2) memory."""
+    n = len(ordered_indices)
+    x_ord = vectors[ordered_indices].tocsr()
+    clusters: list[list[int]] = []
+    medoid_pos_to_cluster: dict[int, int] = {}
+
+    for start in range(0, n, chunk_size):
+        end = min(n, start + chunk_size)
+        # Only compare rows [start:end] against earlier rows [0:end] (medoids always precede current row)
+        sims = (x_ord[start:end] @ x_ord[:end].T).tocsr()
+        indptr = sims.indptr
+        indices = sims.indices
+        data = sims.data
+
+        for local_r in range(end - start):
+            global_r = start + local_r
+            orig_idx = ordered_indices[global_r]
+            row_start, row_end = indptr[local_r], indptr[local_r + 1]
+
+            best_cluster = -1
+            best_sim = -1.0
+            for ptr in range(row_start, row_end):
+                col = int(indices[ptr])
+                if col >= global_r:
+                    continue
+                cluster_id = medoid_pos_to_cluster.get(col)
+                if cluster_id is None:
+                    continue
+                sim = float(data[ptr])
+                if sim >= threshold and (sim > best_sim or (sim == best_sim and cluster_id < best_cluster)):
+                    best_sim = sim
+                    best_cluster = cluster_id
+
+            if best_cluster != -1:
+                clusters[best_cluster].append(orig_idx)
+            else:
+                medoid_pos_to_cluster[global_r] = len(clusters)
+                clusters.append([orig_idx])
+
+    return clusters
+
+
+def _cluster_dense_ordered(
+    ordered_indices: list[int],
+    vectors: np.ndarray,
+    threshold: float,
+) -> list[list[int]]:
+    """Pre-allocated dense buffer medoid clustering (avoids O(N^2) np.vstack reallocations)."""
+    n = len(ordered_indices)
+    dim = int(vectors.shape[1]) if vectors.ndim == 2 else 0
+    clusters: list[list[int]] = []
+    medoid_buf = np.empty((n, dim), dtype=np.float32)
+    medoid_count = 0
+
+    for idx in ordered_indices:
+        vec = vectors[idx]
+        if medoid_count == 0:
+            clusters.append([idx])
+            medoid_buf[0] = vec
+            medoid_count = 1
+            continue
+
+        sims = medoid_buf[:medoid_count] @ vec
+        best_cluster = int(np.argmax(sims))
+        best_sim = float(sims[best_cluster])
+        if best_sim >= threshold:
+            clusters[best_cluster].append(idx)
+        else:
+            clusters.append([idx])
+            medoid_buf[medoid_count] = vec
+            medoid_count += 1
+
+    return clusters
+
+
 def cluster_items(
     items: list[dict[str, Any]],
-    vectors: np.ndarray,
+    vectors: np.ndarray | sparse.spmatrix,
     threshold: float,
 ) -> list[dict[str, Any]]:
     """Medoid-anchored cosine similarity clustering (prevents transitive chain drift)."""
@@ -149,24 +229,10 @@ def cluster_items(
         ),
     )
 
-    clusters: list[list[int]] = []
-    medoid_vecs: list[np.ndarray] = []
-
-    for idx in ordered_indices:
-        vec = vectors[idx]
-        if not medoid_vecs:
-            clusters.append([idx])
-            medoid_vecs.append(vec)
-            continue
-
-        sims = np.dot(np.vstack(medoid_vecs), vec)
-        best_cluster = int(np.argmax(sims))
-        best_sim = float(sims[best_cluster])
-        if best_sim >= threshold:
-            clusters[best_cluster].append(idx)
-        else:
-            clusters.append([idx])
-            medoid_vecs.append(vec)
+    if sparse.issparse(vectors):
+        clusters = _cluster_sparse_ordered(ordered_indices, vectors.tocsr(), threshold=threshold)
+    else:
+        clusters = _cluster_dense_ordered(ordered_indices, np.asarray(vectors, dtype=np.float32), threshold=threshold)
 
     clustered_records: list[dict[str, Any]] = []
     for member_idxs in clusters:

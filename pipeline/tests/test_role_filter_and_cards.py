@@ -2,9 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.common import load_profile, write_json
+from pipeline.common import KNOWLEDGE_BASE_DIR, load_profile, write_json
 from pipeline.generate_cards import TODO_ANCHOR, run_generate_cards, validate_card_markdown
-from pipeline.role_filter import classify_by_rules
+from pipeline.role_filter import classify_by_rules, load_custom_questions
 
 
 class TestRoleFilterAndCards(unittest.TestCase):
@@ -104,12 +104,82 @@ class TestRoleFilterAndCards(unittest.TestCase):
                 "skip",
                 "SKIP",
             ),
+            (
+                {
+                    "id": "Q-8",
+                    "canonical_question": "如何用 Kubernetes CRD 与 Operator 管理业务资源，并设计 Jenkins 调度插件？",
+                    "category": "software",
+                    "topic": "容器、云原生与工程交付",
+                    "question_type": "方案设计",
+                    "level": "深入",
+                    "focus": "CRD Controller、Docker 与 CI/CD 流水线",
+                },
+                "06-cloud-native-devops",
+                "P0",
+            ),
+            (
+                {
+                    "id": "Q-9",
+                    "canonical_question": "TypeScript 与 Vue 3 在微信小程序和 GraphQL BFF 全栈架构中如何选型？",
+                    "category": "software",
+                    "topic": "前端与 Web",
+                    "question_type": "比较选型",
+                    "level": "进阶",
+                    "focus": "全栈接口契约与工程实践",
+                },
+                "07-fullstack-engineering",
+                "P1",
+            ),
+            (
+                {
+                    "id": "Q-10",
+                    "canonical_question": "ReAct Agent 设计模式与 Plan-and-Execute 有何区别，适合什么场景？",
+                    "category": "agent",
+                    "topic": "Agent 应用架构与场景设计",
+                    "question_type": "比较选型",
+                    "level": "进阶",
+                    "focus": "Thought-Action-Observation 循环",
+                },
+                "04-agent-rag-architecture",
+                "P0",
+            ),
+            (
+                {
+                    "id": "Q-11",
+                    "canonical_question": "CSS 盒模型与 BFC 的原理是什么，圣杯布局怎么写？",
+                    "category": "software",
+                    "topic": "前端与 Web",
+                    "question_type": "概念解释",
+                    "level": "基础",
+                    "focus": "页面布局基础",
+                },
+                "skip",
+                "SKIP",
+            ),
         ]
 
         for item, expected_track, expected_priority in cases:
             res = classify_by_rules(item, self.profile)
             self.assertEqual(res["track"], expected_track, msg=f"Failed track for {item['id']}: {res}")
             self.assertEqual(res["priority"], expected_priority, msg=f"Failed priority for {item['id']}: {res}")
+
+    def test_custom_questions_and_all_knowledge_cards_valid(self) -> None:
+        custom = load_custom_questions()
+        self.assertGreaterEqual(len(custom), 12)
+        custom_ids = {item["id"] for item in custom}
+
+        card_files = [
+            p
+            for p in KNOWLEDGE_BASE_DIR.rglob("*.md")
+            if p.is_file() and p.name not in {"README.md", "TEMPLATE.md"}
+        ]
+        self.assertGreaterEqual(len(card_files), 17)
+        card_ids = set()
+        for path in card_files:
+            text = path.read_text(encoding="utf-8")
+            validate_card_markdown(text)
+            card_ids.add(path.stem)
+        self.assertTrue(custom_ids.issubset(card_ids))
 
     def test_generate_cards_template_validation_and_overwrite_guard(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

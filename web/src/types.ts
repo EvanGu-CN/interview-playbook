@@ -22,6 +22,7 @@ export interface QuestionRecord {
   track: string
   priority: Priority
   seniority: string
+  valueScore?: number
   tags: string[]
   frequency: number
   sourceIds: string[]

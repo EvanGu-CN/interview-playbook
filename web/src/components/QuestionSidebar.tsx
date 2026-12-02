@@ -1,4 +1,4 @@
-import type { RefObject } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 import { FileText, Flame, Search, Star, X } from 'lucide-react'
 import type { FilterState, MasteryStatus, Priority, ProgressMap, QuestionRecord, TrackInfo } from '../types'
 
@@ -28,6 +28,8 @@ const STATUS_DOT: Record<MasteryStatus, string> = {
   mastered: 'bg-emerald-500',
 }
 
+const PAGE_STEP = 80
+
 export function QuestionSidebar({
   questions,
   tracks,
@@ -41,6 +43,25 @@ export function QuestionSidebar({
   mobileOpen,
   onCloseMobile,
 }: QuestionSidebarProps) {
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_STEP)
+
+  // Reset pagination window when filters change
+  useEffect(() => {
+    setVisibleLimit(PAGE_STEP)
+  }, [filters])
+
+  // Ensure selected question (e.g. via J/K navigation) is always within visible slice
+  useEffect(() => {
+    if (!selectedId) return
+    const idx = questions.findIndex((q) => q.id === selectedId)
+    if (idx >= visibleLimit) {
+      setVisibleLimit(idx + PAGE_STEP)
+    }
+  }, [selectedId, questions, visibleLimit])
+
+  const visibleQuestions = questions.slice(0, visibleLimit)
+  const remainingCount = Math.max(0, questions.length - visibleQuestions.length)
+
   const sidebarBody = (
     <div className="flex h-full flex-col bg-white dark:bg-slate-950">
       {/* Search & Multi-dimensional Filters */}
@@ -206,70 +227,84 @@ export function QuestionSidebar({
             没有符合当前筛选条件的题目，请调整搜索词或重置筛选。
           </div>
         ) : (
-          questions.map((q) => {
-            const rec = progress[q.id]
-            const status: MasteryStatus = rec?.status || 'unstarted'
-            const isSelected = q.id === selectedId
-            return (
-              <button
-                key={q.id}
-                type="button"
-                onClick={() => {
-                  onSelectQuestion(q.id)
-                  onCloseMobile()
-                }}
-                className={`w-full px-3.5 py-3 text-left transition ${
-                  isSelected
-                    ? 'border-l-2 border-l-slate-900 bg-slate-100/90 dark:border-l-slate-100 dark:bg-slate-900'
-                    : 'border-l-2 border-l-transparent hover:bg-slate-50 dark:hover:bg-slate-900/50'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className={`h-2 w-2 rounded-full ${STATUS_DOT[status]}`} title={status} />
-                    <span className={`rounded border px-1.5 py-0.2 font-mono text-[10px] font-semibold ${PRIORITY_BADGE[q.priority]}`}>
-                      {q.priority}
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{q.id}</span>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    {q.hasCard && (
-                      <span
-                        title="已沉淀五段式知识卡片"
-                        className="inline-flex items-center gap-0.5 rounded bg-emerald-50 px-1 py-0.2 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
-                      >
-                        <FileText className="h-2.5 w-2.5" />
-                        卡片
+          <>
+            {visibleQuestions.map((q) => {
+              const rec = progress[q.id]
+              const status: MasteryStatus = rec?.status || 'unstarted'
+              const isSelected = q.id === selectedId
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectQuestion(q.id)
+                    onCloseMobile()
+                  }}
+                  className={`w-full px-3.5 py-3 text-left transition ${
+                    isSelected
+                      ? 'border-l-2 border-l-slate-900 bg-slate-100/90 dark:border-l-slate-100 dark:bg-slate-900'
+                      : 'border-l-2 border-l-transparent hover:bg-slate-50 dark:hover:bg-slate-900/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`h-2 w-2 rounded-full ${STATUS_DOT[status]}`} title={status} />
+                      <span className={`rounded border px-1.5 py-0.2 font-mono text-[10px] font-semibold ${PRIORITY_BADGE[q.priority]}`}>
+                        {q.priority}
                       </span>
-                    )}
-                    <span className="inline-flex items-center gap-0.5 font-mono" title="聚合出现频次">
-                      <Flame className="h-3 w-3 text-orange-500" />
-                      {q.frequency}
-                    </span>
-                    {rec?.starred && <Star className="h-3 w-3 fill-amber-400 text-amber-400" />}
-                  </div>
-                </div>
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{q.id}</span>
+                    </div>
 
-                <div className="mt-1.5 line-clamp-2 text-[13px] font-medium leading-snug text-slate-800 dark:text-slate-100">
-                  {q.title}
-                </div>
-
-                {q.tags.length > 0 && (
-                  <div className="mt-1.5 flex flex-wrap gap-1">
-                    {q.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                      >
-                        {tag}
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      {q.hasCard && (
+                        <span
+                          title="已沉淀五段式知识卡片"
+                          className="inline-flex items-center gap-0.5 rounded bg-emerald-50 px-1 py-0.2 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        >
+                          <FileText className="h-2.5 w-2.5" />
+                          卡片
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-0.5 font-mono" title="聚合出现频次">
+                        <Flame className="h-3 w-3 text-orange-500" />
+                        {q.frequency}
                       </span>
-                    ))}
+                      {rec?.starred && <Star className="h-3 w-3 fill-amber-400 text-amber-400" />}
+                    </div>
                   </div>
-                )}
-              </button>
-            )
-          })
+
+                  <div className="mt-1.5 line-clamp-2 text-[13px] font-medium leading-snug text-slate-800 dark:text-slate-100">
+                    {q.title}
+                  </div>
+
+                  {q.tags.length > 0 && (
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {q.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </button>
+              )
+            })}
+
+            {remainingCount > 0 && (
+              <div className="p-3 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleLimit((prev) => prev + PAGE_STEP)}
+                  className="w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  加载更多（剩余 {remainingCount} 题）
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

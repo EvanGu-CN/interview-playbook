@@ -128,7 +128,7 @@ export function DashboardOverview({
         </div>
 
         {/* Track Breakdown Grid */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {tracks.map((t) => {
             const list = questions.filter((q) => q.track === t.id)
             const done = list.filter((q) => progress[q.id]?.status === 'mastered').length
