@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -8,10 +9,13 @@ import {
   ChevronUp,
   Circle,
   Clock,
+  Copy,
+  ExternalLink,
   Eye,
   EyeOff,
   FileText,
   Layers,
+  MessageSquare,
   RotateCcw,
   Sparkles,
   Star,
@@ -63,10 +67,12 @@ export function QuestionWorkspace({
   onNext,
 }: QuestionWorkspaceProps) {
   const [revealedIndexes, setRevealedIndexes] = useState<Set<number>>(new Set())
+  const [promptCopied, setPromptCopied] = useState(false)
   const scrollContainerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     setRevealedIndexes(new Set())
+    setPromptCopied(false)
     scrollContainerRef.current?.scrollTo({ top: 0 })
   }, [question?.id, mode])
 
@@ -130,6 +136,43 @@ export function QuestionWorkspace({
 
   const collapseAll = () => {
     setRevealedIndexes(new Set())
+  }
+
+  const focusPart = question.focus ? `（考查焦点：${question.focus}）` : ''
+  const askPrompt = `作为9年经验资深工程师面试官，请深度解答面试题：${question.title}${focusPart}。请按「30秒核心定论、底层机制与流程、生产排障锚点、高频连环追问、方案选型对比」五段结构化输出。`
+  const encodedPrompt = encodeURIComponent(askPrompt)
+
+  const llmLinks = [
+    {
+      name: 'DeepSeek',
+      url: `https://chat.deepseek.com/?q=${encodedPrompt}`,
+      cls: 'border-blue-200 bg-blue-50/80 text-blue-700 hover:bg-blue-100 dark:border-blue-800/70 dark:bg-blue-950/50 dark:text-blue-300 dark:hover:bg-blue-900/60',
+    },
+    {
+      name: '千问',
+      url: `https://chat.qwen.ai/?q=${encodedPrompt}`,
+      cls: 'border-violet-200 bg-violet-50/80 text-violet-700 hover:bg-violet-100 dark:border-violet-800/70 dark:bg-violet-950/50 dark:text-violet-300 dark:hover:bg-violet-900/60',
+    },
+    {
+      name: 'ChatGPT',
+      url: `https://chatgpt.com/?q=${encodedPrompt}`,
+      cls: 'border-emerald-200 bg-emerald-50/80 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/60',
+    },
+    {
+      name: 'Gemini',
+      url: `https://gemini.google.com/app?q=${encodedPrompt}`,
+      cls: 'border-sky-200 bg-sky-50/80 text-sky-700 hover:bg-sky-100 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300 dark:hover:bg-sky-900/60',
+    },
+  ]
+
+  const copyAskPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(askPrompt)
+      setPromptCopied(true)
+      setTimeout(() => setPromptCopied(false), 2500)
+    } catch {
+      // Clipboard API may be blocked in restricted browser contexts
+    }
   }
 
   return (
@@ -234,7 +277,7 @@ export function QuestionWorkspace({
 
       {/* Main Content Container */}
       <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-8">
-        {/* Question Header + Variants + Source IDs */}
+        {/* Question Header + Variants + Source IDs + Quick Ask Links */}
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
             <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
@@ -312,6 +355,46 @@ export function QuestionWorkspace({
                 </span>
               ))}
             </div>
+          </div>
+
+          {/* Direct LLM Ask Links */}
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <MessageSquare className="h-4 w-4 text-slate-500" />
+              向大模型提问：
+            </span>
+
+            {llmLinks.map((item) => (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={copyAskPrompt}
+                className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold transition sm:text-sm ${item.cls}`}
+              >
+                <span>{item.name}</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+              </a>
+            ))}
+
+            <button
+              type="button"
+              onClick={copyAskPrompt}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 sm:text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            >
+              {promptCopied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-300">已复制提问词（未自动填入时可直接 Ctrl+V）</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>复制提问词</span>
+                </>
+              )}
+            </button>
           </div>
         </section>
 
@@ -406,38 +489,26 @@ export function QuestionWorkspace({
           <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-start gap-3.5">
               <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
-              <div className="flex-1 space-y-3.5">
+              <div className="flex-1 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                    考察要点与自测提纲（待补精修卡片）
+                    考察要点（暂未沉淀本地答案）
                   </h3>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                    建议先口述关键原理、边界与生产实战
+                  <span className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+                    可点击上方 DeepSeek / 千问 / ChatGPT / Gemini 一键获取参考解析
                   </span>
                 </div>
 
-                {question.focus && (
+                {question.focus ? (
                   <div className="rounded-lg border border-slate-100 bg-slate-50/80 p-4 text-[15px] leading-7 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200">
-                    <span className="font-semibold text-slate-900 dark:text-slate-100">上游考查焦点：</span>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">考查焦点：</span>
                     {question.focus}
                   </div>
-                )}
-
-                {question.keepReason && (
+                ) : (
                   <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    <strong className="text-slate-800 dark:text-slate-200">入选简历画像依据：</strong>
-                    {question.keepReason}
+                    当前题目尚未附加五段式本地答案卡片，建议先口述核心思路，再点击上方大模型快捷入口核对细节。
                   </p>
                 )}
-
-                <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
-                  <div className="mb-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    如需本地生成本题五段式卡片初稿，可运行：
-                  </div>
-                  <code className="block rounded-md border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
-                    python -X utf8 pipeline/generate_cards.py --ids {question.id}
-                  </code>
-                </div>
               </div>
             </div>
           </section>
