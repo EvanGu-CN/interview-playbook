@@ -162,11 +162,6 @@ export function QuestionWorkspace({
       url: `https://www.google.com/search?udm=50&q=${encodedPrompt}`,
       cls: 'border-sky-200 bg-sky-50/80 text-sky-700 hover:bg-sky-100 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300 dark:hover:bg-sky-900/60',
     },
-    {
-      name: 'Gemini AI Studio',
-      url: `https://aistudio.google.com/prompts/new_chat?prompt=${encodedPrompt}`,
-      cls: 'border-cyan-200 bg-cyan-50/80 text-cyan-700 hover:bg-cyan-100 dark:border-cyan-800/70 dark:bg-cyan-950/50 dark:text-cyan-300 dark:hover:bg-cyan-900/60',
-    },
   ]
 
   const copyAskPrompt = async () => {
