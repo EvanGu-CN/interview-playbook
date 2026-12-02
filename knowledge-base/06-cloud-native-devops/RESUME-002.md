@@ -47,10 +47,9 @@ flowchart LR
 
 ## 生产实战与诊断锚点
 
-- [TODO: 补充个人真实项目案例与指标]
-- **结合真实工作经历的切入点（华为天擎资源调度系统 & 流水线资源管理平台）**：
-  - 研发 Jenkins 调度插件，通过阅读源码定位并解决 OOM、锁竞争、标签积压、异常任务取消及 Agent 状态异常问题；
-  - 开发外部资源调度服务，利用 Redis 高可用集群、IP 哈希分散存储、Pipeline 优化节点状态与健康检查管理，并结合节点隔离、告警及 Kafka 运行数据上报保障调度可用性，支持 Docker 调度。
+- **面试口述切入点（华为天擎资源调度系统 & 流水线资源管理平台）**：
+  - 研发 Jenkins 调度插件时，通过阅读 `Queue`、`Computer` 源码配合 `jstack` 与 Heap Dump 定位并根治了全局队列锁竞争、插件引用泄漏导致的 OOM、标签积压、异常任务取消残余及 Agent 状态失真等问题；
+  - 将重调度逻辑外置为独立高可用资源调度服务：采用 Redis 高可用集群 + IP 哈希分散存储 + Pipeline 批量读写节点状态与健康检查，实现异常节点自动隔离与告警、Docker 动态调度，并通过 Kafka 将调度运行指标实时上报至可观测平台。
 - **线上诊断标准动作**：
   1. **卡死/调度慢**：连打 3 次 `jstack <jenkins_pid>`（间隔 5 秒），检索 `Queue.lock`、`hudson.model.Queue.maintain`、`Waiting` / `BLOCKED` 持锁线程栈，直接定位是哪一个插件的 `QueueTaskDispatcher` 或 `NodeProperty` 拖慢了主锁。
   2. **内存飙升/OOM**：配置 `-XX:+HeapDumpOnOutOfMemoryError`，用 MAT 分析 `Dominator Tree`，重点看 `hudson.model.Queue`、`org.jenkinsci.plugins.workflow` 与自定义 Plugin 类加载器下的大集合。

@@ -49,10 +49,8 @@ flowchart TD
 
 ## 生产实战与诊断锚点
 
-- [TODO: 补充个人真实项目案例与指标]
-- **结合真实工作经历的切入点（江苏联通·信控紧急开机工具）**：
-  - 采用 Spring Cloud、Nacos、Spring Cloud Gateway、Redis、Kafka、XXL-JOB、Docker 与 OAuth 2.0 构建高并发应急批处理系统；
-  - 导入号码文件后多线程异步分组批量入库，借助 Redis 计数器、Kafka 分区并行消费与容器扩缩容提高吞吐；基于 XXL-JOB 扫描执行进度，在 Redis 计数异常或部分工单失败时执行重试、补偿与最终状态收敛。
+- **面试口述切入点（江苏联通 · 信控紧急开机工具）**：
+  - 基于 Spring Cloud、Nacos、Gateway、Redis、Kafka、XXL-JOB、Docker 与 OAuth 2.0 构建高并发应急开机系统：支持大文件流式分片异步批量入库，通过 Kafka 分区并行消费配合容器弹性扩容承接突发洪峰，使用 Redis 计数器提供实时进度与成功率看板；针对 Redis 计数异常或部分工单下游超时失败，由 XXL-JOB 定时扫描 DB 真相表执行重试补偿与终态收敛，确保高并发场景下吞吐拉满且任务最终 100% 收敛。
 - **线上高频排障 Checklist**：
   1. **Kafka 消费 Rebalance 风暴**：下游开机接口偶发耗时过长，导致单次 `poll()` 批处理总耗时超过 `max.poll.interval.ms`（默认 5 分钟），触发消费者被踢出组并反复重平衡、重复消费。解法：调小 `max.poll.records`、合理调大 `max.poll.interval.ms`，并在下游调用设置严格超时熔断。
   2. **大批次导入 OOM 或 DB 连接池打满**：禁止一次性把几十万行 Excel/TXT 全部读入 `List<DTO>` 再开线程；使用 `EasyExcel` / 流式 `BufferedReader` 边读边分片入库，异步线程池使用 `CallerRunsPolicy` 或阻塞有界队列形成天然反压。

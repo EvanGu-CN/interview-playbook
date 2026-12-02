@@ -178,6 +178,7 @@ class TestRoleFilterAndCards(unittest.TestCase):
         for path in card_files:
             text = path.read_text(encoding="utf-8")
             validate_card_markdown(text)
+            self.assertNotIn(TODO_ANCHOR, text, msg=f"Card still contains TODO placeholder: {path}")
             card_ids.add(path.stem)
         self.assertTrue(custom_ids.issubset(card_ids))
 

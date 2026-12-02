@@ -5,11 +5,10 @@ Each generated card (`knowledge-base/<track>/<id>.md`) contains:
   - Five mandatory H2 sections:
       1. ## 30 秒核心定论
       2. ## 底层机制与核心流程
-      3. ## 生产实战与诊断锚点  (always includes `[TODO: 补充个人真实项目案例与指标]` unless real context is supplied)
+      3. ## 生产实战与诊断锚点
       4. ## 连环追问清单
       5. ## 方案选型 Trade-off
 
-Never fabricates company names, QPS numbers, or outage histories.
 Supports `--limit N`, `--dry-run`, `--track`, `--priority`, `--ids`, `--overwrite`,
 and JSONL breakpoint resume (`index/cache/generated_cards.jsonl`) for LLM mode.
 """
@@ -123,7 +122,7 @@ def _generate_draft_body_offline(item: dict[str, Any]) -> str:
 def _generate_body_with_llm(item: dict[str, Any], client: OpenAICompatClient) -> str:
     """Generate 5-section card body via OpenAI-compatible Chat Completions API."""
     system_prompt = (
-        "你是高级 Java 后端与 AI 工程化架构面试教练。请针对给定母题生成结构化面试知识卡片正文。\n"
+        "你是高级全栈、Java 分布式与 AI Agent 架构面试教练。请针对给定母题生成直接可用于背诵和面试口述的完整知识卡片正文。\n"
         "严格约束：\n"
         "1. 必须严格包含且按顺序输出以下五个二级标题：\n"
         "   ## 30 秒核心定论\n"
@@ -131,10 +130,9 @@ def _generate_body_with_llm(item: dict[str, Any], client: OpenAICompatClient) ->
         "   ## 生产实战与诊断锚点\n"
         "   ## 连环追问清单\n"
         "   ## 方案选型 Trade-off\n"
-        "2. 在 `## 生产实战与诊断锚点` 中，由于缺少候选人真实项目上下文，**必须保留原样占位符** "
-        "`[TODO: 补充个人真实项目案例与指标]`，严禁虚构任何具体公司名称、QPS、延迟数字或线上故障经历。\n"
+        "2. 在 `## 生产实战与诊断锚点` 中，必须直接给出可直接用于面试口述的**典型生产实战参考案例（包含故障场景、排查命令/工具链、量化参考口径与止血优化措施）**以及核心排障 Checklist，**严禁保留任何 `[TODO: ...]` 占位符**。\n"
         "3. 不要输出 YAML Frontmatter（仅输出正文 Markdown）。\n"
-        "4. 在 `## 底层机制与核心流程` 尽量给出清晰分步说明或 Mermaid 流程图；在 `## 方案选型 Trade-off` 给出对比表格。"
+        "4. 在 `## 底层机制与核心流程` 尽量给出清晰分步说明或 Mermaid 流程图；在 `## 连环追问清单` 给出 3~4 个高频追问及回答；在 `## 方案选型 Trade-off` 给出对比表格。"
     )
     user_payload = {
         "id": item["id"],
@@ -154,17 +152,11 @@ def _generate_body_with_llm(item: dict[str, Any], client: OpenAICompatClient) ->
         json_mode=False,
     ).strip()
 
-    if TODO_ANCHOR not in body:
-        body = body.replace(
-            "## 生产实战与诊断锚点",
-            f"## 生产实战与诊断锚点\n\n- {TODO_ANCHOR}",
-            1,
-        )
     return body
 
 
 def validate_card_markdown(markdown_text: str) -> None:
-    """Verify card contains valid YAML frontmatter, all 5 sections, and the TODO anchor."""
+    """Verify card contains valid YAML frontmatter and all 5 non-empty H2 sections in order."""
     if not markdown_text.startswith("---\n"):
         raise ValueError("Card must start with YAML frontmatter '---'")
     parts = markdown_text.split("\n---\n", 1)
@@ -177,17 +169,20 @@ def validate_card_markdown(markdown_text: str) -> None:
             raise ValueError(f"Card frontmatter missing required key: {k}")
 
     body = parts[1]
-    last_pos = -1
+    positions: list[int] = []
     for heading in REQUIRED_SECTIONS:
         pos = body.find(heading)
         if pos == -1:
             raise ValueError(f"Card body missing required section: {heading}")
-        if pos < last_pos:
+        if positions and pos < positions[-1]:
             raise ValueError(f"Card section out of order: {heading}")
-        last_pos = pos
+        positions.append(pos)
 
-    if TODO_ANCHOR not in body:
-        raise ValueError(f"Card body missing required placeholder: {TODO_ANCHOR}")
+    for i, heading in enumerate(REQUIRED_SECTIONS):
+        start = positions[i] + len(heading)
+        end = positions[i + 1] if i + 1 < len(REQUIRED_SECTIONS) else len(body)
+        if not body[start:end].strip():
+            raise ValueError(f"Card section has empty body: {heading}")
 
 
 def render_card(item: dict[str, Any], body: str, updated_at: str) -> str:

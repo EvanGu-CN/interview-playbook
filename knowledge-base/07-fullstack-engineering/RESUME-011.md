@@ -60,9 +60,8 @@ sequenceDiagram
 
 ## 生产实战与诊断锚点
 
-- [TODO: 补充个人真实项目案例与指标]
-- **结合真实工作经历的切入点（擅长微信小程序开发与全栈协同）**：
-  - 具备丰富微信小程序开发、REST API 设计、Vue 3 / TypeScript 与第三方系统集成及前后端联调实战经验。
+- **面试口述切入点（微信小程序全栈工程与前后端协同实践）**：
+  - 在全栈及微信小程序开发实践中，总结出一套端到端防翻车基线：后端统一托管 `session_key` 并签发自有业务 Token，前端请求层实现 `401 refreshPromise` 并发刷新锁防止首屏多接口并发触发 `wx.login` 互相顶掉态；页面侧通过分包 + `preloadRule` 严控主包体积，长列表与高频状态采用路径式局部 `setData`，支付与提交链路强制前端防连点 + 后端幂等校验与异步回调兜底查单。
 - **线上高频踩坑与诊断锚点**：
   1. **`wx.login` 与 `getPhoneNumber` 时序错乱导致解密失败**：旧版接口中先点授权获取加密手机号再调用 `wx.login()` 会刷新后端缓存的 `session_key`，导致用新 `session_key` 解旧密文报错（`IllegalBuffer`）。新版应使用微信 `getPhoneNumber` 回调返回的**独立 `code`** 直接交由后端换取手机号，不再依赖 `session_key` 解密。
   2. **超大数据量 `setData` 引发页面白屏或崩溃**：单次 `setData` 数据量受 1024KB 限制且 JSON 序列化阻塞逻辑/渲染通信桥。排查方式：用微信开发者工具 **Audits 体验评分 & Trace 面板** 检查 `setData` 频率与 Payload 大小，长列表分页追加改为二维数组分页（`list[${page}]`）或虚拟列表（`recycle-view`），避免整数组全量重传。

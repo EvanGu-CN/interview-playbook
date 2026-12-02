@@ -60,9 +60,8 @@ sequenceDiagram
 
 ## 生产实战与诊断锚点
 
-- [TODO: 补充个人真实项目案例与指标]
-- **结合真实工作经历的切入点（荣耀云原生 PaaS · 应用部署与运行平台）**：
-  - 平台技术栈包含 React、GraphQL、KiteX、Kubernetes、Harbor、MySQL、Redis，在复杂 PaaS 资源拓扑展示与多端对接中实践 GraphQL 与 REST 协同及微服务后端联调。
+- **面试口述切入点（荣耀云原生 PaaS · React + GraphQL + KiteX 全栈联动）**：
+  - 在多云异构 PaaS 平台控制台场景下参与 React、GraphQL 与 KiteX 后端接口设计：针对应用、集群、镜像、构建流水线等多资源嵌套聚合视图，采用 GraphQL BFF 按需裁剪字段并配合请求级 DataLoader 批处理消除下游 N+1 RPC 放大，同时在入口叠加深度/复杂度限流与 `UserContext` 鉴权校验，既避免前端拼装十余个散碎请求，又守住后端微服务稳定性。
 - **线上高频坑位与排查清单**：
   1. **N+1 隐蔽放大导致下游服务毛刺**：列表页查 50 个应用，每个应用在子 Resolver 里又去查一次镜像信息或集群状态，瞬间产生 51 次 RPC 调用。排查方法：开启 Resolver 耗时埋点与下游 Trace Span 统计，强制所有一对多关联查询全部走 DataLoader 批量接口（`DataLoader` 实例**必须按每次 HTTP 请求新建**，切忌全局共享导致跨用户缓存串号泄漏！）。
   2. **恶意深层循环嵌套查询（GraphQL DoS）**：如果 Schema 存在 `App -> Cluster -> Apps -> Cluster ...` 双向引用，一个 10 层嵌套查询能把服务内存与后端打挂。上线前必须强制启用深度限制与复杂度计算，或生产环境仅放行编译期生成的 **Persisted Query ID**。
