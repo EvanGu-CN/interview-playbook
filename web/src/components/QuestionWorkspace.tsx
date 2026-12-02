@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   BookOpen,
   CheckCircle2,
@@ -10,12 +10,13 @@ import {
   Clock,
   Eye,
   EyeOff,
-  FileWarning,
+  FileText,
   Layers,
   RotateCcw,
+  Sparkles,
   Star,
 } from 'lucide-react'
-import type { MasteryStatus, QuestionRecord, QuestionUserRecord, StudyMode, TrackInfo } from '../types'
+import type { MasteryStatus, Priority, QuestionRecord, QuestionUserRecord, StudyMode, TrackInfo } from '../types'
 import { MarkdownView } from './MarkdownView'
 
 interface QuestionWorkspaceProps {
@@ -32,6 +33,12 @@ interface QuestionWorkspaceProps {
   onChangeNote: (note: string) => void
   onPrev: () => void
   onNext: () => void
+}
+
+const PRIORITY_BADGE: Record<Priority, string> = {
+  P0: 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300',
+  P1: 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800/70 dark:bg-amber-950/60 dark:text-amber-300',
+  P2: 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800/70 dark:bg-sky-950/60 dark:text-sky-300',
 }
 
 const STATUS_BUTTONS: { value: MasteryStatus; label: string; icon: typeof Circle }[] = [
@@ -56,13 +63,13 @@ export function QuestionWorkspace({
   onNext,
 }: QuestionWorkspaceProps) {
   const [revealedIndexes, setRevealedIndexes] = useState<Set<number>>(new Set())
+  const scrollContainerRef = useRef<HTMLElement>(null)
 
-  // Collapse all answer sections whenever switching questions or entering self-test mode
   useEffect(() => {
     setRevealedIndexes(new Set())
+    scrollContainerRef.current?.scrollTo({ top: 0 })
   }, [question?.id, mode])
 
-  // Keyboard shortcuts for self-test mode (1-5 toggle sections, Space reveals next, R resets)
   useEffect(() => {
     if (!question || !question.hasCard || mode !== 'selftest') return
 
@@ -102,7 +109,7 @@ export function QuestionWorkspace({
 
   if (!question) {
     return (
-      <main className="flex flex-1 items-center justify-center p-8 text-sm text-slate-500 dark:text-slate-400">
+      <main className="flex flex-1 items-center justify-center p-8 text-base text-slate-500 dark:text-slate-400">
         请从左侧选择一道面试母题开始复习或自测。
       </main>
     )
@@ -126,34 +133,34 @@ export function QuestionWorkspace({
   }
 
   return (
-    <main className="flex-1 overflow-y-auto">
+    <main ref={scrollContainerRef} className="flex-1 overflow-y-auto">
       {/* Top Sticky Action Bar */}
-      <div className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-slate-950/95">
+      <div className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur sm:px-8 dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2.5">
           {/* Reading vs Self-Test Switch */}
           <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
             <button
               type="button"
               onClick={() => onChangeMode('reading')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition sm:text-sm ${
                 mode === 'reading'
                   ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-slate-100'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
-              <BookOpen className="h-3.5 w-3.5" />
+              <BookOpen className="h-4 w-4" />
               <span>阅读模式</span>
             </button>
             <button
               type="button"
               onClick={() => onChangeMode('selftest')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition sm:text-sm ${
                 mode === 'selftest'
                   ? 'bg-slate-900 text-white shadow-sm dark:bg-emerald-600 dark:text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
-              <EyeOff className="h-3.5 w-3.5" />
+              <EyeOff className="h-4 w-4" />
               <span>自测模式</span>
             </button>
           </div>
@@ -174,13 +181,13 @@ export function QuestionWorkspace({
                     key={value}
                     type="button"
                     onClick={() => onChangeStatus(value)}
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
                       active
                         ? activeStyle
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                     }`}
                   >
-                    <Icon className="h-3 w-3" />
+                    <Icon className="h-3.5 w-3.5" />
                     <span>{label}</span>
                   </button>
                 )
@@ -191,13 +198,13 @@ export function QuestionWorkspace({
               type="button"
               onClick={onToggleStar}
               title={userRecord.starred ? '取消收藏' : '加入重点收藏'}
-              className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition sm:text-sm ${
                 userRecord.starred
                   ? 'border-amber-300 bg-amber-50 text-amber-700 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
-              <Star className={`h-3.5 w-3.5 ${userRecord.starred ? 'fill-amber-400 text-amber-400' : ''}`} />
+              <Star className={`h-4 w-4 ${userRecord.starred ? 'fill-amber-400 text-amber-400' : ''}`} />
               <span className="hidden sm:inline">{userRecord.starred ? '已收藏' : '收藏'}</span>
             </button>
 
@@ -207,7 +214,7 @@ export function QuestionWorkspace({
                 onClick={onPrev}
                 disabled={!hasPrev}
                 title="上一题 (K)"
-                className="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -216,7 +223,7 @@ export function QuestionWorkspace({
                 onClick={onNext}
                 disabled={!hasNext}
                 title="下一题 (J)"
-                className="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -226,39 +233,52 @@ export function QuestionWorkspace({
       </div>
 
       {/* Main Content Container */}
-      <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
-        {/* Question Header + Variants + Source IDs (Always visible in Self-Test Mode) */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-8">
+        {/* Question Header + Variants + Source IDs */}
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               {question.id}
             </span>
-            <span className="rounded border border-rose-200 bg-rose-50 px-2 py-0.5 font-mono font-semibold text-rose-700 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300">
+            <span
+              className={`rounded-md border px-2.5 py-0.5 font-mono font-semibold ${PRIORITY_BADGE[question.priority]}`}
+            >
               {question.priority}
             </span>
-            <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
               {trackInfo?.name || question.track}
             </span>
-            <span className="rounded bg-orange-50 px-2 py-0.5 font-mono text-orange-700 dark:bg-orange-950/50 dark:text-orange-300">
+            {question.valueScore !== undefined && question.valueScore > 0 && (
+              <span className="rounded-md bg-indigo-50 px-2.5 py-0.5 font-mono font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                价值 {question.valueScore}
+              </span>
+            )}
+            <span className="rounded-md bg-orange-50 px-2.5 py-0.5 font-mono text-orange-700 dark:bg-orange-950/50 dark:text-orange-300">
               频次 ×{question.frequency}
             </span>
+            {question.hasCard && (
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <FileText className="h-3.5 w-3.5" />
+                五段式精修卡
+              </span>
+            )}
             {question.updatedAt && (
-              <span className="ml-auto font-mono text-[11px] text-slate-400">
+              <span className="ml-auto font-mono text-xs text-slate-400">
                 更新于 {question.updatedAt}
               </span>
             )}
           </div>
 
-          <h2 className="mt-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
+          <h2 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-slate-900 sm:text-[26px] dark:text-slate-100">
             {question.title}
           </h2>
 
           {question.tags.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
+            <div className="mt-3.5 flex flex-wrap gap-2">
               {question.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300"
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700 sm:text-sm dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-300"
                 >
                   #{tag}
                 </span>
@@ -267,11 +287,11 @@ export function QuestionWorkspace({
           )}
 
           {/* Variants & Upstream Traceability */}
-          <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
+          <div className="mt-5 space-y-3 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
             <div>
-              <span className="font-semibold text-slate-700 dark:text-slate-200">常见变体问法：</span>
+              <span className="font-semibold text-slate-800 dark:text-slate-200">常见变体问法：</span>
               {question.variants.length > 0 ? (
-                <ul className="mt-1.5 list-disc space-y-1 pl-5 text-slate-600 dark:text-slate-300">
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-6 text-slate-700 dark:text-slate-300">
                   {question.variants.map((v, i) => (
                     <li key={i}>{v}</li>
                   ))}
@@ -282,11 +302,11 @@ export function QuestionWorkspace({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-semibold text-slate-700 dark:text-slate-200">mianstack 原始题号溯源：</span>
+              <span className="font-semibold text-slate-800 dark:text-slate-200">原始题号溯源：</span>
               {question.sourceIds.map((sid) => (
                 <span
                   key={sid}
-                  className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
                 >
                   {sid}
                 </span>
@@ -297,18 +317,18 @@ export function QuestionWorkspace({
 
         {/* Answer Content / Self-Test Accordions */}
         {question.hasCard && question.sections.length > 0 ? (
-          <section className="space-y-3">
+          <section className="space-y-4">
             {mode === 'selftest' && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200">
                 <div className="flex items-center gap-2">
                   <Layers className="h-4 w-4 shrink-0" />
                   <span>
-                    <strong>自测模式已开启</strong>：答案章节默认折叠。请先口述核心思路，再按数字键{' '}
-                    <kbd className="rounded border border-emerald-300 bg-white px-1 font-mono text-[11px] dark:border-emerald-700 dark:bg-slate-900">
+                    <strong>自测模式已开启</strong>：请先口述核心思路，再按数字键{' '}
+                    <kbd className="rounded border border-emerald-300 bg-white px-1.5 py-0.5 font-mono text-xs dark:border-emerald-700 dark:bg-slate-900">
                       1-5
                     </kbd>{' '}
                     或{' '}
-                    <kbd className="rounded border border-emerald-300 bg-white px-1 font-mono text-[11px] dark:border-emerald-700 dark:bg-slate-900">
+                    <kbd className="rounded border border-emerald-300 bg-white px-1.5 py-0.5 font-mono text-xs dark:border-emerald-700 dark:bg-slate-900">
                       Space
                     </kbd>{' '}
                     逐段核对。
@@ -318,7 +338,7 @@ export function QuestionWorkspace({
                   <button
                     type="button"
                     onClick={revealAll}
-                    className="inline-flex items-center gap-1 rounded border border-emerald-300 bg-white px-2 py-1 font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-200"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300 bg-white px-3 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 sm:text-sm dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-200"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     全部展开
@@ -326,7 +346,7 @@ export function QuestionWorkspace({
                   <button
                     type="button"
                     onClick={collapseAll}
-                    className="inline-flex items-center gap-1 rounded border border-emerald-300 bg-white px-2 py-1 font-medium text-emerald-800 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-200"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-emerald-300 bg-white px-3 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 sm:text-sm dark:border-emerald-700 dark:bg-slate-900 dark:text-emerald-200"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     重置折叠 (R)
@@ -347,34 +367,34 @@ export function QuestionWorkspace({
                       type="button"
                       onClick={() => toggleSection(section.index)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between px-5 py-3.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                      className="flex w-full items-center justify-between px-6 py-4 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-100 font-mono text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                           {section.index + 1}
                         </span>
-                        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        <span className="text-base font-semibold text-slate-900 sm:text-[17px] dark:text-slate-100">
                           {section.title}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                      <span className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
                         <span>{isOpen ? '收起' : '点击展开核对'}</span>
                         {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                       </span>
                     </button>
                   ) : (
-                    <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50/70 px-5 py-3 dark:border-slate-800 dark:bg-slate-800/40">
-                      <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-900 font-mono text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-900">
+                    <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/80 px-6 py-3.5 dark:border-slate-800 dark:bg-slate-800/40">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-900 font-mono text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-900">
                         {section.index + 1}
                       </span>
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      <h3 className="text-base font-semibold text-slate-900 sm:text-[17px] dark:text-slate-100">
                         {section.title}
                       </h3>
                     </div>
                   )}
 
                   {isOpen && (
-                    <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
+                    <div className="border-t border-slate-100 px-6 py-5 dark:border-slate-800">
                       <MarkdownView content={section.content} isDark={isDark} />
                     </div>
                   )}
@@ -383,31 +403,39 @@ export function QuestionWorkspace({
             })}
           </section>
         ) : (
-          <section className="rounded-xl border border-dashed border-slate-300 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex items-start gap-3">
-              <FileWarning className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
-              <div className="space-y-2 text-sm">
-                <h3 className="font-semibold text-slate-900 dark:text-slate-100">
-                  该母题尚未沉淀五段式知识卡片
-                </h3>
+          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start gap-3.5">
+              <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+              <div className="flex-1 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                    考察要点与自测提纲（待补精修卡片）
+                  </h3>
+                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    建议先口述关键原理、边界与生产实战
+                  </span>
+                </div>
+
                 {question.focus && (
-                  <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    <strong className="text-slate-800 dark:text-slate-200">上游考查焦点：</strong>
+                  <div className="rounded-lg border border-slate-100 bg-slate-50/80 p-4 text-[15px] leading-7 text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200">
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">上游考查焦点：</span>
                     {question.focus}
-                  </p>
+                  </div>
                 )}
+
                 {question.keepReason && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    <strong>入选画像依据：</strong>
+                  <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    <strong className="text-slate-800 dark:text-slate-200">入选简历画像依据：</strong>
                     {question.keepReason}
                   </p>
                 )}
-                <div className="pt-1">
-                  <div className="mb-1 text-xs text-slate-500 dark:text-slate-400">
-                    可运行以下命令为本题生成五段式卡片初稿：
+
+                <div className="border-t border-slate-100 pt-3 dark:border-slate-800">
+                  <div className="mb-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    如需本地生成本题五段式卡片初稿，可运行：
                   </div>
-                  <code className="block rounded-md border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
-                    python pipeline/generate_cards.py --ids {question.id}
+                  <code className="block rounded-md border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+                    python -X utf8 pipeline/generate_cards.py --ids {question.id}
                   </code>
                 </div>
               </div>
@@ -416,16 +444,16 @@ export function QuestionWorkspace({
         )}
 
         {/* Personal Quick Notes */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-2 flex items-center justify-between">
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="mb-2.5 flex items-center justify-between">
             <label
               htmlFor="personal-note"
-              className="text-xs font-semibold text-slate-700 dark:text-slate-200"
+              className="text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
               个人速记备注 & 项目实战指标备忘（自动保存至浏览器 localStorage）
             </label>
             {userRecord.updatedAt && (
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-xs text-slate-400">
                 最近记录：{userRecord.updatedAt.slice(0, 10)}
               </span>
             )}
@@ -436,7 +464,7 @@ export function QuestionWorkspace({
             value={userRecord.note}
             onChange={(e) => onChangeNote(e.target.value)}
             placeholder="记录自测卡壳点、自己真实项目的改造指标、线上排障命令或追问应对要点..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-600"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm leading-6 text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-slate-600"
           />
         </section>
       </div>

@@ -77,7 +77,7 @@ function CodeBlock({
           <span>{copied ? '已复制' : '复制'}</span>
         </button>
       </div>
-      <pre className="overflow-x-auto p-3.5 text-[13px] leading-relaxed">
+      <pre className="overflow-x-auto p-4 text-sm leading-6">
         <code
           className="hljs font-mono"
           dangerouslySetInnerHTML={{ __html: highlightedHtml }}
@@ -95,7 +95,7 @@ function highlightTodoText(children: ReactNode): ReactNode {
       part.startsWith('[TODO:') ? (
         <span
           key={idx}
-          className="inline-flex items-center rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 font-mono text-xs font-medium text-amber-800 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200"
+          className="inline-flex items-center rounded border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-xs font-medium text-amber-800 sm:text-[13px] dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200"
         >
           {part}
         </span>
@@ -117,28 +117,30 @@ interface MarkdownViewProps {
 
 export function MarkdownView({ content, isDark }: MarkdownViewProps) {
   return (
-    <div className="space-y-3 text-sm leading-7 text-slate-700 dark:text-slate-300">
+    <div className="space-y-3.5 text-[15.5px] leading-8 text-slate-700 sm:text-base dark:text-slate-300">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h3: ({ children }) => (
-            <h3 className="mt-4 text-sm font-semibold text-slate-900 dark:text-slate-100">{children}</h3>
+            <h3 className="mt-5 text-base font-bold text-slate-900 sm:text-[17px] dark:text-slate-100">
+              {children}
+            </h3>
           ),
-          p: ({ children }) => <p className="leading-7">{highlightTodoText(children)}</p>,
-          ul: ({ children }) => <ul className="list-disc space-y-1.5 pl-5">{children}</ul>,
-          ol: ({ children }) => <ol className="list-decimal space-y-1.5 pl-5">{children}</ol>,
-          li: ({ children }) => <li className="leading-7">{highlightTodoText(children)}</li>,
+          p: ({ children }) => <p className="leading-8">{highlightTodoText(children)}</p>,
+          ul: ({ children }) => <ul className="list-disc space-y-2 pl-5">{children}</ul>,
+          ol: ({ children }) => <ol className="list-decimal space-y-2 pl-5">{children}</ol>,
+          li: ({ children }) => <li className="leading-8">{highlightTodoText(children)}</li>,
           strong: ({ children }) => (
             <strong className="font-semibold text-slate-900 dark:text-slate-100">{children}</strong>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="border-l-2 border-slate-300 pl-3 text-slate-600 dark:border-slate-700 dark:text-slate-400">
+            <blockquote className="border-l-2 border-slate-300 pl-3.5 text-slate-600 dark:border-slate-700 dark:text-slate-400">
               {children}
             </blockquote>
           ),
           table: ({ children }) => (
-            <div className="my-3 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-              <table className="w-full border-collapse text-left text-xs sm:text-sm">{children}</table>
+            <div className="my-3.5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+              <table className="w-full border-collapse text-left text-sm leading-6">{children}</table>
             </div>
           ),
           thead: ({ children }) => (
@@ -147,12 +149,12 @@ export function MarkdownView({ content, isDark }: MarkdownViewProps) {
             </thead>
           ),
           th: ({ children }) => (
-            <th className="border-b border-slate-200 px-3 py-2 font-semibold dark:border-slate-700">
+            <th className="border-b border-slate-200 px-3.5 py-2.5 font-semibold dark:border-slate-700">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-slate-100 px-3 py-2 align-top dark:border-slate-800/80">
+            <td className="border-b border-slate-100 px-3.5 py-2.5 align-top dark:border-slate-800/80">
               {highlightTodoText(children)}
             </td>
           ),
@@ -165,13 +167,13 @@ export function MarkdownView({ content, isDark }: MarkdownViewProps) {
             }
             if (raw.startsWith('[TODO:')) {
               return (
-                <span className="inline-flex items-center rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 font-mono text-xs font-medium text-amber-800 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200">
+                <span className="inline-flex items-center rounded border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-xs font-medium text-amber-800 sm:text-[13px] dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200">
                   {raw}
                 </span>
               )
             }
             return (
-              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[12px] text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+              <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[13.5px] text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                 {children}
               </code>
             )

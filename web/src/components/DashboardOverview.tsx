@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import type { Priority, ProgressMap, QuestionRecord, TrackInfo } from '../types'
 
 interface DashboardOverviewProps {
@@ -8,23 +9,18 @@ interface DashboardOverviewProps {
   activePriority: 'ALL' | Priority
   onSelectTrack: (trackId: string) => void
   onSelectPriority: (priority: 'ALL' | Priority) => void
+  onClose: () => void
 }
 
-const PRIORITY_STYLES: Record<Priority, { badge: string; bar: string; label: string }> = {
+const PRIORITY_STYLES: Record<Priority, { badge: string }> = {
   P0: {
     badge: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60',
-    bar: 'bg-rose-500',
-    label: 'P0 核心必会',
   },
   P1: {
     badge: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
-    bar: 'bg-amber-500',
-    label: 'P1 重点强化',
   },
   P2: {
     badge: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
-    bar: 'bg-sky-500',
-    label: 'P2 保底拓展',
   },
 }
 
@@ -36,6 +32,7 @@ export function DashboardOverview({
   activePriority,
   onSelectTrack,
   onSelectPriority,
+  onClose,
 }: DashboardOverviewProps) {
   const total = questions.length
   let mastered = 0
@@ -53,27 +50,41 @@ export function DashboardOverview({
   const masteredPct = total > 0 ? Math.round((mastered / total) * 100) : 0
 
   return (
-    <section className="border-b border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
-      <div className="mx-auto max-w-[1600px] space-y-4 px-3 py-4 sm:px-5">
+    <section className="shrink-0 border-b border-slate-200 bg-slate-50/90 dark:border-slate-800 dark:bg-slate-900/60">
+      <div className="mx-auto max-w-[1680px] space-y-3 px-3 py-4 sm:px-5">
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+            全局复习统计面板（点击优先级或赛道可联动筛选）
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>收起统计</span>
+          </button>
+        </div>
+
         {/* Top KPI Strip */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs text-slate-500 dark:text-slate-400">标准母题总数</div>
+            <div className="text-sm text-slate-500 dark:text-slate-400">标准母题总数</div>
             <div className="mt-1 flex items-baseline justify-between">
-              <span className="font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100">
+              <span className="font-mono text-2xl font-bold text-slate-900 dark:text-slate-100">
                 {total}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">已备卡片 {withCards}</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">精修卡片 {withCards}</span>
             </div>
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs text-slate-500 dark:text-slate-400">整体掌握比例</div>
+            <div className="text-sm text-slate-500 dark:text-slate-400">整体掌握比例</div>
             <div className="mt-1 flex items-baseline justify-between">
-              <span className="font-mono text-2xl font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="font-mono text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                 {masteredPct}%
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">已掌握 {mastered} 题</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">已掌握 {mastered} 题</span>
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
               <div
@@ -84,12 +95,12 @@ export function DashboardOverview({
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="text-xs text-slate-500 dark:text-slate-400">待复习数量</div>
+            <div className="text-sm text-slate-500 dark:text-slate-400">待复习数量</div>
             <div className="mt-1 flex items-baseline justify-between">
-              <span className="font-mono text-2xl font-semibold text-amber-600 dark:text-amber-400">
+              <span className="font-mono text-2xl font-bold text-amber-600 dark:text-amber-400">
                 {pendingReview}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
                 复习中 {learning} · 未开始 {unstarted}
               </span>
             </div>
@@ -97,8 +108,8 @@ export function DashboardOverview({
 
           {/* Priority Breakdown */}
           <div className="rounded-lg border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-1.5 text-xs text-slate-500 dark:text-slate-400">按优先级分布（点击筛选）</div>
-            <div className="space-y-1.5">
+            <div className="mb-1.5 text-sm text-slate-500 dark:text-slate-400">按优先级分布</div>
+            <div className="space-y-1">
               {(['P0', 'P1', 'P2'] as Priority[]).map((prio) => {
                 const list = questions.filter((q) => q.priority === prio)
                 const done = list.filter((q) => progress[q.id]?.status === 'mastered').length
@@ -108,16 +119,16 @@ export function DashboardOverview({
                     key={prio}
                     type="button"
                     onClick={() => onSelectPriority(active ? 'ALL' : prio)}
-                    className={`flex w-full items-center justify-between rounded px-1.5 py-0.5 text-xs transition ${
+                    className={`flex w-full items-center justify-between rounded px-2 py-0.5 text-xs transition sm:text-sm ${
                       active
                         ? 'bg-slate-100 font-semibold dark:bg-slate-800'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
                     }`}
                   >
-                    <span className={`rounded border px-1.5 py-0.2 font-mono text-[11px] ${PRIORITY_STYLES[prio].badge}`}>
+                    <span className={`rounded border px-1.5 py-0.2 font-mono text-xs ${PRIORITY_STYLES[prio].badge}`}>
                       {prio}
                     </span>
-                    <span className="font-mono text-slate-600 dark:text-slate-300">
+                    <span className="font-mono text-slate-700 dark:text-slate-300">
                       {done}/{list.length} 已掌握
                     </span>
                   </button>
@@ -146,10 +157,10 @@ export function DashboardOverview({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  <span className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                     {t.name}
                   </span>
-                  <span className="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">
                     {done}/{list.length}
                   </span>
                 </div>

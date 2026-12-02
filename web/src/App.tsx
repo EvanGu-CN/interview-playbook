@@ -25,7 +25,7 @@ export function App() {
   const [filters, setFilters] = useState<FilterState>(INITIAL_FILTERS)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [mode, setMode] = useState<StudyMode>('reading')
-  const [showDashboard, setShowDashboard] = useState<boolean>(true)
+  const [showDashboard, setShowDashboard] = useState<boolean>(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false)
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null)
 
@@ -35,14 +35,13 @@ export function App() {
     useProgress()
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/study-data.json`)
+    fetch(`${import.meta.env.BASE_URL}data/study-data.json?v=${__BUILD_ID__}`, { cache: 'no-cache' })
       .then((resp) => {
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
         return resp.json() as Promise<StudyDataset>
       })
       .then((data) => {
         setDataset(data)
-        // Prefer selecting first question with a showcase card on initial load
         const firstCard = data.questions.find((q) => q.hasCard) || data.questions[0]
         if (firstCard) setSelectedId(firstCard.id)
       })
@@ -50,6 +49,15 @@ export function App() {
         setLoadError(err instanceof Error ? err.message : '无法加载题库数据')
       })
   }, [])
+
+  const trackCounts = useMemo(() => {
+    const counts: Record<string, number> = {}
+    if (!dataset) return counts
+    for (const q of dataset.questions) {
+      counts[q.track] = (counts[q.track] || 0) + 1
+    }
+    return counts
+  }, [dataset])
 
   const filteredQuestions = useMemo(() => {
     if (!dataset) return []
@@ -86,10 +94,14 @@ export function App() {
     return [...matches].sort((a, b) => {
       if (filters.sortBy === 'frequency') {
         if (b.frequency !== a.frequency) return b.frequency - a.frequency
+        const vDiff = (b.valueScore ?? 0) - (a.valueScore ?? 0)
+        if (vDiff !== 0) return vDiff
         return (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9)
       }
       const pDiff = (PRIORITY_RANK[a.priority] ?? 9) - (PRIORITY_RANK[b.priority] ?? 9)
       if (pDiff !== 0) return pDiff
+      const vDiff = (b.valueScore ?? 0) - (a.valueScore ?? 0)
+      if (vDiff !== 0) return vDiff
       if (b.frequency !== a.frequency) return b.frequency - a.frequency
       return a.id.localeCompare(b.id)
     })
@@ -151,7 +163,7 @@ export function App() {
 
   if (loadError) {
     return (
-      <div className="flex min-h-screen items-center justify-center p-6 text-sm text-rose-600 dark:text-rose-400">
+      <div className="flex min-h-screen items-center justify-center p-6 text-base text-rose-600 dark:text-rose-400">
         题库数据加载失败：{loadError}（请确认已运行 npm run sync-data）
       </div>
     )
@@ -159,7 +171,7 @@ export function App() {
 
   if (!dataset) {
     return (
-      <div className="flex min-h-screen items-center justify-center p-6 text-sm text-slate-500">
+      <div className="flex min-h-screen items-center justify-center p-6 text-base text-slate-500">
         正在加载面试母题工作台...
       </div>
     )
@@ -168,9 +180,10 @@ export function App() {
   const trackMap = new Map(dataset.tracks.map((t) => [t.id, t]))
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 lg:h-screen lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
       <DashboardHeader
         totalQuestions={dataset.totalQuestions}
+        cardCount={dataset.cardCount}
         masteredCount={masteredCount}
         showDashboard={showDashboard}
         onToggleDashboard={() => setShowDashboard((v) => !v)}
@@ -181,9 +194,63 @@ export function App() {
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
       />
 
+      {/* Compact Track Pill Navigation Bar */}
+      <nav
+        aria-label="赛道快速切换"
+        className="shrink-0 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950"
+      >
+        <div className="mx-auto flex max-w-[1680px] items-center gap-1.5 overflow-x-auto px-3 py-2 sm:px-5">
+          <button
+            type="button"
+            onClick={() => setFilters((f) => ({ ...f, track: 'ALL' }))}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition sm:text-[13px] ${
+              filters.track === 'ALL'
+                ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+            }`}
+          >
+            <span>全部赛道</span>
+            <span
+              className={`font-mono text-xs ${
+                filters.track === 'ALL' ? 'text-slate-300 dark:text-slate-600' : 'text-slate-400'
+              }`}
+            >
+              {dataset.totalQuestions}
+            </span>
+          </button>
+
+          {dataset.tracks.map((t) => {
+            const active = filters.track === t.id
+            const count = trackCounts[t.id] || 0
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setFilters((f) => ({ ...f, track: active ? 'ALL' : t.id }))}
+                title={t.description}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition sm:text-[13px] ${
+                  active
+                    ? 'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                <span>{t.name}</span>
+                <span
+                  className={`font-mono text-xs ${
+                    active ? 'text-slate-300 dark:text-slate-600' : 'text-slate-400'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </nav>
+
       {toast && (
         <div
-          className={`fixed bottom-4 right-4 z-50 rounded-lg border px-4 py-2.5 text-xs font-medium shadow-lg ${
+          className={`fixed bottom-5 right-5 z-50 rounded-lg border px-4 py-3 text-sm font-medium shadow-lg ${
             toast.ok
               ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
               : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-200'
@@ -202,13 +269,13 @@ export function App() {
           activePriority={filters.priority}
           onSelectTrack={(track) => setFilters((f) => ({ ...f, track }))}
           onSelectPriority={(priority) => setFilters((f) => ({ ...f, priority }))}
+          onClose={() => setShowDashboard(false)}
         />
       )}
 
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1">
+      <div className="mx-auto flex min-h-0 w-full max-w-[1680px] flex-1">
         <QuestionSidebar
           questions={filteredQuestions}
-          tracks={dataset.tracks}
           filters={filters}
           progress={progress}
           selectedId={selectedId}
