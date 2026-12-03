@@ -2,8 +2,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pipeline.backfill_context import (
+    insert_context,
+    split_card,
+    strip_context_section,
+    strip_one_liner,
+)
 from pipeline.common import KNOWLEDGE_BASE_DIR, load_profile, write_json
-from pipeline.generate_cards import TODO_ANCHOR, run_generate_cards, validate_card_markdown
+from pipeline.generate_cards import (
+    CONTEXT_SECTION,
+    TODO_ANCHOR,
+    run_generate_cards,
+    validate_card_markdown,
+)
 from pipeline.role_filter import classify_by_rules, load_custom_questions
 
 
@@ -219,6 +230,22 @@ class TestRoleFilterAndCards(unittest.TestCase):
             summary2 = run_generate_cards(pool_path=pool_path, kb_dir=kb_dir, limit=1, overwrite=False, dry_run=False)
             self.assertEqual(summary2["generated_count"], 0)
             self.assertEqual(summary2["skipped_existing_count"], 1)
+
+    def test_context_overwrite_replaces_instead_of_duplicating(self) -> None:
+        raw = (KNOWLEDGE_BASE_DIR / "01-java-jvm-concurrency" / "Q-0068.md").read_text(
+            encoding="utf-8"
+        )
+        _, body = split_card(raw)
+        base = strip_one_liner(strip_context_section(body))
+        self.assertNotIn(CONTEXT_SECTION, base)
+        self.assertNotIn("一句话人话版", base)
+
+        regenerated = insert_context(base, f"{CONTEXT_SECTION}\n\n新的背景", "新的一句话")
+        self.assertEqual(regenerated.count(CONTEXT_SECTION), 1)
+        self.assertEqual(regenerated.count("一句话人话版"), 1)
+        self.assertIn("新的背景", regenerated)
+        self.assertIn("新的一句话", regenerated)
+        self.assertIn("## 30 秒核心定论", regenerated)
 
 
 if __name__ == "__main__":

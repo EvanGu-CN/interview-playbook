@@ -84,6 +84,23 @@ def _build_messages(meta: dict[str, Any], body: str) -> list[dict[str, str]]:
     ]
 
 
+def strip_context_section(body: str) -> str:
+    """Remove an existing `## 背景铺垫与直觉` block so it can be regenerated."""
+    start = body.find(CONTEXT_SECTION)
+    if start == -1:
+        return body
+    rest = body[start + len(CONTEXT_SECTION) :]
+    nxt = rest.find("\n## ")
+    if nxt == -1:
+        return body[:start].rstrip("\n") + "\n"
+    return body[:start] + rest[nxt + 1 :]
+
+
+def strip_one_liner(body: str) -> str:
+    """Remove the existing `**一句话人话版**：` line so it can be regenerated."""
+    return re.sub(r"(?m)^\*\*一句话人话版\*\*：.*\n?", "", body, count=1)
+
+
 def insert_context(body: str, context_md: str, one_liner: str) -> str:
     block = context_md.strip()
     if not block.startswith(CONTEXT_SECTION):
@@ -155,7 +172,10 @@ def backfill_card(
             raise ValueError(f"LLM response missing context/one_liner for {path.name}")
         cache.put(cache_key, {"id": meta.get("id", path.stem), "context": context_md, "one_liner": one_liner})
 
-    new_body = insert_context(body, context_md, one_liner)
+    base_body = strip_one_liner(strip_context_section(body))
+    new_body = insert_context(base_body, context_md, one_liner)
+    if new_body.count(CONTEXT_SECTION) != 1:
+        raise ValueError(f"Generated body has duplicated context section for {path.name}")
     new_meta = re.sub(
         r"(?m)^updated_at:.*$", f"updated_at: '{date.today().isoformat()}'", meta_raw
     )
