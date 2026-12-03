@@ -43,10 +43,12 @@ SYSTEM_PROMPT = (
     "请只输出一个 JSON 对象，包含两个字段：\n"
     '1. "context"：`## 背景铺垫与直觉` 这一段的正文（不含二级标题本身），350~450 字，必须包含四块：\n'
     "   - `**这题在问什么**`：把题目里的行话翻译成一句人话，点明真正考点；\n"
-    "   - `**先补齐 N 个概念**`：2~4 个前置概念，每个按「是什么 / 解决什么问题 / 没有它会怎样」写 2~3 句，尽量用生活类比，术语先解释再出现；\n"
+    "   - `**先补齐核心概念**`：3~4 个前置概念，每个按「是什么 / 解决什么问题 / 没有它会怎样」写 2~3 句，"
+    "尽量用生活类比，术语先解释再出现；\n"
     "   - `**没有它之前怎么做**`：交代技术演进动机与旧方案的具体痛点；\n"
-    "   - `**本卡不展开**`：明确边界，避免读者卡在半路。\n"
-    '2. "one_liner"：不超过 60 字、不含术语的一句话，说清这项技术解决什么问题。\n'
+    "   - `**本卡不展开**`：明确边界，避免读者卡在半路。列出的每一项都必须是 `existing_body_headings` 里"
+    "没有覆盖的内容，正文已经展开的机制不能再写进这一栏。\n"
+    '2. "one_liner"：不超过 60 字、不含任何英文缩写或拉丁字母的一句话，说清这项技术解决什么问题。\n'
     "硬约束：缩写首次出现写成「中文全称（English，缩写）」；不写代码、不写指标；不复述卡片已有的结论；"
     "不要输出 Markdown 代码围栏，不要输出除 JSON 之外的内容。"
 )
@@ -68,16 +70,13 @@ def _iter_cards(kb_dir: Path) -> list[Path]:
 
 def _build_messages(meta: dict[str, Any], body: str) -> list[dict[str, str]]:
     body_excerpt = body.strip()
-    for heading in LEGACY_SECTIONS[1:]:
-        idx = body_excerpt.find(heading)
-        if idx != -1:
-            body_excerpt = body_excerpt[:idx]
-            break
+    headings = re.findall(r"(?m)^#{2,3} .+$", body_excerpt)
     user_payload = {
         "question": meta.get("title", ""),
         "track": meta.get("track", ""),
         "tags": meta.get("tags", []),
-        "existing_body_excerpt": body_excerpt[:3000],
+        "existing_body_headings": headings,
+        "existing_body_excerpt": body_excerpt[:6000],
     }
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
