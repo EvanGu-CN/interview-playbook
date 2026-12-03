@@ -52,7 +52,7 @@ SYSTEM_PROMPT = (
 )
 
 
-def _split_card(raw_text: str) -> tuple[str, str]:
+def split_card(raw_text: str) -> tuple[str, str]:
     normalized = raw_text.replace("\r\n", "\n")
     match = re.match(r"^---\n([\s\S]*?)\n---\n([\s\S]*)$", normalized)
     if not match:
@@ -85,7 +85,7 @@ def _build_messages(meta: dict[str, Any], body: str) -> list[dict[str, str]]:
     ]
 
 
-def _insert_context(body: str, context_md: str, one_liner: str) -> str:
+def insert_context(body: str, context_md: str, one_liner: str) -> str:
     block = context_md.strip()
     if not block.startswith(CONTEXT_SECTION):
         block = f"{CONTEXT_SECTION}\n\n{block}"
@@ -117,7 +117,7 @@ def _resolve_targets(
         if track and path.parent.name != track:
             continue
         if priority:
-            meta_raw, _ = _split_card(path.read_text(encoding="utf-8"))
+            meta_raw, _ = split_card(path.read_text(encoding="utf-8"))
             meta = yaml.safe_load(meta_raw) or {}
             if str(meta.get("priority", "")).upper() != priority.upper():
                 continue
@@ -134,7 +134,7 @@ def backfill_card(
     overwrite: bool,
 ) -> str:
     raw = path.read_text(encoding="utf-8")
-    meta_raw, body = _split_card(raw)
+    meta_raw, body = split_card(raw)
     meta = yaml.safe_load(meta_raw) or {}
 
     if CONTEXT_SECTION in body and not overwrite:
@@ -156,7 +156,7 @@ def backfill_card(
             raise ValueError(f"LLM response missing context/one_liner for {path.name}")
         cache.put(cache_key, {"id": meta.get("id", path.stem), "context": context_md, "one_liner": one_liner})
 
-    new_body = _insert_context(body, context_md, one_liner)
+    new_body = insert_context(body, context_md, one_liner)
     new_meta = re.sub(
         r"(?m)^updated_at:.*$", f"updated_at: '{date.today().isoformat()}'", meta_raw
     )
