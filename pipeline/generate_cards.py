@@ -2,7 +2,8 @@
 
 Each generated card (`knowledge-base/<track>/<id>.md`) contains:
   - YAML Frontmatter: id, title, track, priority, tags, frequency, source_ids, variants, updated_at
-  - Five mandatory H2 sections:
+  - Six mandatory H2 sections (legacy five-section cards remain valid):
+      0. ## 背景铺垫与直觉
       1. ## 30 秒核心定论
       2. ## 底层机制与核心流程
       3. ## 生产实战与诊断锚点
@@ -36,13 +37,17 @@ from pipeline.common import (
     read_json,
 )
 
-REQUIRED_SECTIONS = (
+CONTEXT_SECTION = "## 背景铺垫与直觉"
+
+LEGACY_SECTIONS = (
     "## 30 秒核心定论",
     "## 底层机制与核心流程",
     "## 生产实战与诊断锚点",
     "## 连环追问清单",
     "## 方案选型 Trade-off",
 )
+
+REQUIRED_SECTIONS = (CONTEXT_SECTION, *LEGACY_SECTIONS)
 
 TODO_ANCHOR = "[TODO: 补充个人真实项目案例与指标]"
 
@@ -84,8 +89,16 @@ def _generate_draft_body_offline(item: dict[str, Any]) -> str:
 
     return "\n".join(
         [
+            CONTEXT_SECTION,
+            "",
+            f"- **这题在问什么**：`[TODO: 用一句人话翻译「{title}」到底在问什么]`",
+            "- **先补齐概念**：`[TODO: 列出 2~4 个读者可能没见过的前置概念，按「是什么 / 解决什么问题 / 没有它会怎样」各写 2~3 句，多用生活类比]`",
+            "- **没有它之前怎么做**：`[TODO: 交代技术演进动机与旧方案的痛点]`",
+            "- **本卡不展开**：`[TODO: 明确本卡不覆盖的相邻主题，避免读者卡住]`",
+            "",
             "## 30 秒核心定论",
             "",
+            "- **一句话人话版**：`[TODO: 不用任何术语，一句话说清它解决什么问题]`",
             f"- **核心定位**：围绕 **{tags_text}** 的高频面试母题，建议开场先给结论与适用边界，再展开内部机制。",
             f"- **考查焦点（上游摘要）**：{focus}",
             f"- **当前状态**：`[TODO: 补充 2~3 句可直接口述的 30 秒结构化结论]`",
@@ -124,15 +137,23 @@ def _generate_body_with_llm(item: dict[str, Any], client: OpenAICompatClient) ->
     system_prompt = (
         "你是高级全栈、Java 分布式与 AI Agent 架构面试教练。请针对给定母题生成直接可用于背诵和面试口述的完整知识卡片正文。\n"
         "严格约束：\n"
-        "1. 必须严格包含且按顺序输出以下五个二级标题：\n"
+        "1. 必须严格包含且按顺序输出以下六个二级标题：\n"
+        "   ## 背景铺垫与直觉\n"
         "   ## 30 秒核心定论\n"
         "   ## 底层机制与核心流程\n"
         "   ## 生产实战与诊断锚点\n"
         "   ## 连环追问清单\n"
         "   ## 方案选型 Trade-off\n"
-        "2. 在 `## 生产实战与诊断锚点` 中，必须直接给出可直接用于面试口述的**典型生产实战参考案例（包含故障场景、排查命令/工具链、量化参考口径与止血优化措施）**以及核心排障 Checklist，**严禁保留任何 `[TODO: ...]` 占位符**。\n"
-        "3. 不要输出 YAML Frontmatter（仅输出正文 Markdown）。\n"
-        "4. 在 `## 底层机制与核心流程` 尽量给出清晰分步说明或 Mermaid 流程图；在 `## 连环追问清单` 给出 3~4 个高频追问及回答；在 `## 方案选型 Trade-off` 给出对比表格。"
+        "2. `## 背景铺垫与直觉` 面向完全没接触过该领域的读者，控制在 350~450 字，必须包含四块：\n"
+        "   - `**这题在问什么**`：把题目里的行话翻译成一句人话，点明真正考点；\n"
+        "   - `**先补齐 N 个概念**`：2~4 个前置概念，每个按「是什么 / 解决什么问题 / 没有它会怎样」写 2~3 句，尽量用生活类比，术语先解释再出现；\n"
+        "   - `**没有它之前怎么做**`：交代技术演进动机与旧方案的具体痛点；\n"
+        "   - `**本卡不展开**`：明确边界，避免读者卡在半路。\n"
+        "   缩写首次出现必须写成「中文全称（English，缩写）」；不写代码、不写指标，不重复 `## 30 秒核心定论` 的结论。\n"
+        "3. `## 30 秒核心定论` 的第一行必须是 `**一句话人话版**：`，用不超过 60 字、不含术语的一句话概括它解决什么问题，后续再给术语版结论。\n"
+        "4. 在 `## 生产实战与诊断锚点` 中，必须直接给出可直接用于面试口述的**典型生产实战参考案例（包含故障场景、排查命令/工具链、量化参考口径与止血优化措施）**以及核心排障 Checklist，**严禁保留任何 `[TODO: ...]` 占位符**。\n"
+        "5. 不要输出 YAML Frontmatter（仅输出正文 Markdown）。\n"
+        "6. 在 `## 底层机制与核心流程` 尽量给出清晰分步说明或 Mermaid 流程图；在 `## 连环追问清单` 给出 3~4 个高频追问及回答；在 `## 方案选型 Trade-off` 给出对比表格。"
     )
     user_payload = {
         "id": item["id"],
@@ -156,7 +177,12 @@ def _generate_body_with_llm(item: dict[str, Any], client: OpenAICompatClient) ->
 
 
 def validate_card_markdown(markdown_text: str) -> None:
-    """Verify card contains valid YAML frontmatter and all 5 non-empty H2 sections in order."""
+    """Verify card frontmatter and required H2 sections.
+
+    Six-section cards (with `## 背景铺垫与直觉`) are validated in full; legacy
+    five-section cards remain valid so the existing knowledge base does not break
+    while the context section is backfilled progressively.
+    """
     if not markdown_text.startswith("---\n"):
         raise ValueError("Card must start with YAML frontmatter '---'")
     parts = markdown_text.split("\n---\n", 1)
@@ -169,8 +195,9 @@ def validate_card_markdown(markdown_text: str) -> None:
             raise ValueError(f"Card frontmatter missing required key: {k}")
 
     body = parts[1]
+    headings = REQUIRED_SECTIONS if CONTEXT_SECTION in body else LEGACY_SECTIONS
     positions: list[int] = []
-    for heading in REQUIRED_SECTIONS:
+    for heading in headings:
         pos = body.find(heading)
         if pos == -1:
             raise ValueError(f"Card body missing required section: {heading}")
@@ -178,9 +205,9 @@ def validate_card_markdown(markdown_text: str) -> None:
             raise ValueError(f"Card section out of order: {heading}")
         positions.append(pos)
 
-    for i, heading in enumerate(REQUIRED_SECTIONS):
+    for i, heading in enumerate(headings):
         start = positions[i] + len(heading)
-        end = positions[i + 1] if i + 1 < len(REQUIRED_SECTIONS) else len(body)
+        end = positions[i + 1] if i + 1 < len(headings) else len(body)
         if not body[start:end].strip():
             raise ValueError(f"Card section has empty body: {heading}")
 

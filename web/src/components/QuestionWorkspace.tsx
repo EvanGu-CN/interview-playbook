@@ -51,6 +51,8 @@ const STATUS_BUTTONS: { value: MasteryStatus; label: string; icon: typeof Circle
   { value: 'mastered', label: '已掌握', icon: CheckCircle2 },
 ]
 
+const CONTEXT_SECTION_TITLE = '背景铺垫与直觉'
+
 export function QuestionWorkspace({
   question,
   trackInfo,
@@ -71,7 +73,12 @@ export function QuestionWorkspace({
   const scrollContainerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    setRevealedIndexes(new Set())
+    const initialRevealed = new Set<number>()
+    if (mode === 'selftest') {
+      const contextSection = question?.sections.find((s) => s.title === CONTEXT_SECTION_TITLE)
+      if (contextSection) initialRevealed.add(contextSection.index)
+    }
+    setRevealedIndexes(initialRevealed)
     setPromptCopied(false)
     scrollContainerRef.current?.scrollTo({ top: 0 })
   }, [question?.id, mode])
@@ -84,7 +91,7 @@ export function QuestionWorkspace({
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
         return
       }
-      if (e.key >= '1' && e.key <= '5') {
+      if (e.key >= '1' && e.key <= '9') {
         const idx = Number(e.key) - 1
         if (idx < question.sections.length) {
           e.preventDefault()
@@ -301,7 +308,7 @@ export function QuestionWorkspace({
             {question.hasCard && (
               <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-0.5 font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <FileText className="h-3.5 w-3.5" />
-                五段式精修卡
+                {question.sections.length >= 6 ? '六段式精修卡' : '五段式精修卡'}
               </span>
             )}
             {question.updatedAt && (
@@ -407,7 +414,7 @@ export function QuestionWorkspace({
                   <span>
                     <strong>自测模式已开启</strong>：请先口述核心思路，再按数字键{' '}
                     <kbd className="rounded border border-emerald-300 bg-white px-1.5 py-0.5 font-mono text-xs dark:border-emerald-700 dark:bg-slate-900">
-                      1-5
+                      1-{question.sections.length}
                     </kbd>{' '}
                     或{' '}
                     <kbd className="rounded border border-emerald-300 bg-white px-1.5 py-0.5 font-mono text-xs dark:border-emerald-700 dark:bg-slate-900">
